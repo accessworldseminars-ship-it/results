@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>AccessWorld Events 2026 | October – December</title>
+    <title>AccessWorld Events 2026 | Upcoming &amp; Archive</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
     <style>
@@ -983,6 +983,19 @@
         #archiveSection .session-list {
             max-width: 100%;
         }
+        .archive-note {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.72rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--muted);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 30px;
+            padding: 5px 14px;
+            margin-bottom: 24px;
+        }
     </style>
 </head>
 <body>
@@ -996,7 +1009,7 @@
                 </div>
                 <p class="header-eyebrow">Live Events Calendar</p>
                 <h1>Upcoming Events Schedule</h1>
-                <p class="header-sub">October &ndash; December 2026</p>
+                <p class="header-sub" id="headerSub">&nbsp;</p>
 
                 <div class="tz-bar">
                     <label for="timezone"><i class="fas fa-globe"></i> Time zone</label>
@@ -1022,7 +1035,7 @@
 
                 <div style="margin-top: 16px;">
                     <a href="#" id="archiveToggle" style="color: var(--gold); font-size: 0.8rem; text-decoration: none; border-bottom: 1px dotted var(--gold); padding-bottom: 2px;">
-                        <i class="fas fa-archive"></i> Past Meetings Archive (September 2026)
+                        <i class="fas fa-archive"></i> Past Meetings Archive
                     </a>
                 </div>
             </div>
@@ -1031,9 +1044,9 @@
         <main class="container">
 
             <div class="stat-bar" id="statBar">
-                <div class="stat-item"><span class="stat-num" id="statTotal">—</span><div class="stat-label">Total upcoming sessions</div></div>
-                <div class="stat-item"><span class="stat-num">1</span><div class="stat-label">2-Day seminar</div></div>
-                <div class="stat-item"><span class="stat-num">3</span><div class="stat-label">Months of events</div></div>
+                <div class="stat-item"><span class="stat-num" id="statTotal">—</span><div class="stat-label">Upcoming sessions</div></div>
+                <div class="stat-item"><span class="stat-num" id="statFree">—</span><div class="stat-label">Free webinars</div></div>
+                <div class="stat-item"><span class="stat-num" id="statMonths">—</span><div class="stat-label">Months of events</div></div>
             </div>
 
             <div class="legend">
@@ -1057,7 +1070,7 @@
                 <div class="vc-section-header">
                     <p class="header-eyebrow" style="text-align:left;margin-bottom:6px"><i class="fas fa-calendar-days" style="margin-right:6px"></i> Visual Overview</p>
                     <h2 class="vc-section-title">At-a-Glance Calendar</h2>
-                    <p class="vc-section-sub">Hover or tap any highlighted date to see session times in your selected timezone.</p>
+                    <p class="vc-section-sub">Hover or tap any highlighted date to see session times in your selected timezone. Only upcoming sessions are shown.</p>
                 </div>
                 <div id="visualCalRoot" class="vc-grid-wrap"></div>
             </div>
@@ -1066,8 +1079,9 @@
         <!-- ===== ARCHIVE SECTION ===== -->
         <section id="archiveSection" style="padding: 40px 0 20px; border-top: 1px solid var(--gold-border); margin-top: 30px;">
             <div class="container">
-                <h2 class="vc-section-title" style="margin-bottom: 20px;">Past Meetings Archive</h2>
-                <p style="color: var(--muted); margin-bottom: 20px;">September 2026 sessions (dates and times in your selected timezone).</p>
+                <h2 class="vc-section-title" style="margin-bottom: 12px;">Past Meetings Archive</h2>
+                <div class="archive-note"><i class="fas fa-clock-rotate-left"></i> Sessions that have already taken place</div>
+                <p style="color: var(--muted); margin-bottom: 24px;">All past sessions, shown in your selected timezone.</p>
                 <div id="archiveRoot"></div>
             </div>
         </section>
@@ -1078,7 +1092,7 @@
                 <span class="footer-name">ACCESSWORLD</span>
             </div>
             <div class="footer-copy">
-                <p>AccessWorld Upcoming Events Schedule &middot; October – December 2026</p>
+                <p>AccessWorld Events Schedule &middot; 2026</p>
                 <p>&copy; 2026 AccessWorld Seminars &nbsp;|&nbsp;
                     Introduction Webinars: <a href="https://accessworldseminars-ship-it.github.io/results/zoomlink" target="_blank">Zoom link</a>
                     &nbsp;|&nbsp; Member docs for Coaching &amp; NLP
@@ -1126,9 +1140,10 @@
             return { cls: 'paid', label: 'PAID', icon: 'fa-ticket' };
         }
 
-        // ----- SESSIONS (September kept for archive, October–December upcoming) -----
+        // ----- SESSIONS -----
+        // Times are stored in the organisers' base time (Australia/Sydney friendly).
         const sessions = [
-            // SEPTEMBER (archived)
+            // SEPTEMBER
             { date: "2026-09-04", time: "09:00", type: "coaching", title: "Group Coaching and Mentoring Session", link: GROUP_LINK },
             { date: "2026-09-04", time: "11:00", type: "intro", title: "Introduction Webinar – Increase Your Influence", link: ZOOM_LINK },
             { date: "2026-09-10", time: "19:00", type: "coaching", title: "Group Coaching and Mentoring Session", link: GROUP_LINK },
@@ -1140,7 +1155,6 @@
             { date: "2026-10-08", time: "19:00", type: "intro", title: "Introduction Webinar – Master Your Memory", link: ZOOM_LINK },
             { date: "2026-10-09", time: "09:00", type: "coaching", title: "Group Coaching and Mentoring Session", link: GROUP_LINK },
             { date: "2026-10-09", time: "11:00", type: "intro", title: "Introduction Webinar – Master Your Memory", link: ZOOM_LINK },
-            // October 16 removed (free, no sessions)
             { date: "2026-10-22", time: "19:00", type: "coaching", title: "Group Coaching and Mentoring Session", link: GROUP_LINK },
             { date: "2026-10-23", time: "09:00", type: "nlp", title: "NLP Tool Development Training for Coaches and Trainers", link: NLP_LINK },
             { date: "2026-10-23", time: "11:00", type: "intro", title: "Introduction Webinar – Master Your Memory", link: ZOOM_LINK },
@@ -1151,9 +1165,8 @@
             { date: "2026-11-06", time: "07:00", type: "seminar", title: "Life Skills Day 2 (2-Day Seminar)", link: SEMINAR_LINK },
             { date: "2026-11-13", time: "09:00", type: "coaching", title: "Group Coaching and Mentoring Session", link: GROUP_LINK },
             { date: "2026-11-13", time: "11:00", type: "intro", title: "Introduction Webinar – Learn About Nervous System Reprogramming", link: ZOOM_LINK },
-            { date: "2026-11-26", time: "19:00", type: "coaching", title: "Group Coaching and Mentoring Session", link: GROUP_LINK },
-            { date: "2026-11-27", time: "09:00", type: "coaching", title: "Group Coaching and Mentoring Session", link: GROUP_LINK },
-            { date: "2026-11-27", time: "11:00", type: "intro", title: "Introduction Webinar – Learn About Nervous System Reprogramming", link: ZOOM_LINK },
+            { date: "2026-11-26", time: "20:00", type: "coaching", title: "Group Coaching and Mentoring Session", link: GROUP_LINK },
+            { date: "2026-11-27", time: "07:00", type: "coaching", title: "Group Coaching and Mentoring Session", link: GROUP_LINK },
             // DECEMBER
             { date: "2026-12-03", time: "19:00", type: "intro", title: "Introduction Webinar – Learn About Nervous System Reprogramming", link: ZOOM_LINK },
             { date: "2026-12-04", time: "09:00", type: "coaching", title: "Group Coaching and Mentoring Session", link: GROUP_LINK },
@@ -1161,9 +1174,7 @@
             { date: "2026-12-10", time: "19:00", type: "coaching", title: "Group Coaching and Mentoring Session", link: GROUP_LINK },
             { date: "2026-12-11", time: "09:00", type: "nlp", title: "NLP Tool Development Training for Coaches and Trainers", link: NLP_LINK },
             { date: "2026-12-11", time: "11:00", type: "intro", title: "Introduction Webinar – Learn About Nervous System Reprogramming", link: ZOOM_LINK },
-            { date: "2026-12-17", time: "19:00", type: "nlp", title: "NLP Tool Development Training for Coaches and Trainers", link: NLP_LINK },
-            { date: "2026-12-18", time: "09:00", type: "lowtier", title: "How to Become a World-Class Coach ($49)", link: WCCOACH_LINK },
-            { date: "2026-12-18", time: "11:00", type: "intro", title: "Introduction Webinar – Learn About Nervous System Reprogramming", link: ZOOM_LINK }
+            { date: "2026-12-17", time: "19:00", type: "nlp", title: "NLP Tool Development Training for Coaches and Trainers", link: NLP_LINK }
         ];
 
         const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October',
@@ -1177,31 +1188,50 @@
             } catch (e) { return timeStr; }
         }
 
-        // ===== MAIN CALENDAR (October–December only) =====
-        function renderCalendar(tz) {
-            // Filter out September for main calendar
-            const upcomingSessions = sessions.filter(s => !s.date.startsWith('2026-09'));
+        // ----- Split upcoming vs. past (anything before today is archived) -----
+        function todayStr() {
+            const n = new Date();
+            return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`;
+        }
+        const TODAY = todayStr();
+        const upcoming = sessions.filter(s => s.date >= TODAY);
+        const past = sessions.filter(s => s.date < TODAY);
 
+        // ----- Helpers -----
+        function sortSessions(list) {
+            return [...list].sort((a, b) => a.date !== b.date ?
+                a.date.localeCompare(b.date) : (a.time || '').localeCompare(b.time || ''));
+        }
+
+        function groupByMonth(list) {
             const map = new Map();
-            upcomingSessions.forEach(s => {
-                const [y, m] = s.date.split('-');
-                const k = `${y}-${m}`;
-                if (!map.has(k)) map.set(k, []);
-                map.get(k).push(s);
+            sortSessions(list).forEach(s => {
+                const key = s.date.slice(0, 7); // YYYY-MM
+                if (!map.has(key)) map.set(key, []);
+                map.get(key).push(s);
             });
+            return Array.from(map.entries());
+        }
 
-            document.getElementById('statTotal').textContent = upcomingSessions.length;
+        function computeRange(list) {
+            if (!list.length) return '';
+            const dates = list.map(s => s.date).sort();
+            const first = dates[0],
+                last = dates[dates.length - 1];
+            const [fy, fm] = first.split('-').map(Number);
+            const [ly, lm] = last.split('-').map(Number);
+            if (fy === ly && fm === lm) return `${MONTH_NAMES[fm - 1]} ${fy}`;
+            if (fy === ly) return `${MONTH_NAMES[fm - 1]} – ${MONTH_NAMES[lm - 1]} ${fy}`;
+            return `${MONTH_NAMES[fm - 1]} ${fy} – ${MONTH_NAMES[lm - 1]} ${ly}`;
+        }
 
+        // Build month-block HTML (used by both upcoming and archive lists)
+        function buildMonthBlocksHtml(list, tz, withActions) {
             let html = '';
-            for (const [key, ms] of map.entries()) {
+            for (const [key, ms] of groupByMonth(list)) {
                 const [year, monthNum] = key.split('-');
-                const monthIdx = parseInt(monthNum) - 1;
-                const monthName = MONTH_NAMES[monthIdx];
+                const monthName = MONTH_NAMES[parseInt(monthNum) - 1];
                 const hasSeminar = ms.some(s => s.type === 'seminar');
-
-                ms.sort((a, b) => a.date !== b.date ? a.date.localeCompare(b.date) : (a.time || '').localeCompare(b.time ||
-                ''));
-
                 const badge = hasSeminar ?
                     `<span class="seminar-badge"><i class="fas fa-star" style="font-size:0.6rem"></i> 2-Day Seminar Month</span>` :
                     '';
@@ -1231,7 +1261,7 @@
                             `<span class="event-badge ${badgeInfo.cls}"><i class="fas ${badgeInfo.icon}"></i> ${badgeInfo.label}</span>`;
                     }
 
-                    const btn = s.link ?
+                    const btn = (withActions && s.link) ?
                         `<a href="${s.link}" target="_blank" class="sc-btn">
                              <i class="fas ${meta.icon||'fa-arrow-right'}"></i> ${meta.btn||'Open'}
                            </a>` :
@@ -1256,45 +1286,54 @@
 
                 html += `</ul></div>`;
             }
-
-            document.getElementById('calendarRoot').innerHTML = html;
+            return html;
         }
 
-        // ===== VISUAL GRID CALENDAR (October–December only) =====
+        // ===== MAIN CALENDAR (upcoming only) =====
+        function renderCalendar(tz) {
+            const root = document.getElementById('calendarRoot');
+            if (!upcoming.length) {
+                root.innerHTML =
+                    '<p style="color: var(--muted); text-align:center; padding: 40px 0;">No upcoming sessions scheduled at this time. Check the archive for past meetings.</p>';
+                return;
+            }
+            root.innerHTML = buildMonthBlocksHtml(upcoming, tz, true);
+        }
+
+        // ===== VISUAL GRID CALENDAR (upcoming months only) =====
         function renderVisualCalendar(tz) {
             const root = document.getElementById('visualCalRoot');
             if (!root) return;
 
-            const upcomingSessions = sessions.filter(s => !s.date.startsWith('2026-09'));
+            if (!upcoming.length) {
+                root.innerHTML =
+                    '<p style="color: var(--muted); padding: 20px 0;">No upcoming sessions to display.</p>';
+                return;
+            }
 
             const byDate = {};
-            upcomingSessions.forEach(s => {
+            upcoming.forEach(s => {
                 if (!byDate[s.date]) byDate[s.date] = [];
                 byDate[s.date].push(s);
             });
 
-            // Only October, November, December (months 9,10,11)
-            const months = [
-                { y: 2026, m: 9 },   // October
-                { y: 2026, m: 10 },  // November
-                { y: 2026, m: 11 }   // December
-            ];
-
+            const monthKeys = [...new Set(upcoming.map(s => s.date.slice(0, 7)))].sort();
             const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
             let html = '';
-            months.forEach(({ y, m }) => {
+            monthKeys.forEach(key => {
+                const y = parseInt(key.slice(0, 4), 10);
+                const m = parseInt(key.slice(5, 7), 10) - 1; // 0-based
                 const monthName = MONTH_NAMES[m];
                 const firstDay = new Date(y, m, 1).getDay();
                 const daysInMonth = new Date(y, m + 1, 0).getDate();
 
                 html += `<div class="vc-month">
                 <div class="vc-month-name">${monthName} <span>${y}</span></div>
-                <div class="vc-grid">
-                    <div class="vc-dow-row">
-                        ${DOW.map(d => `<div class="vc-dow">${d}</div>`).join('')}
-                    </div>
-                    <div class="vc-days">`;
+                <div class="vc-dow-row">
+                    ${DOW.map(d => `<div class="vc-dow">${d}</div>`).join('')}
+                </div>
+                <div class="vc-days">`;
 
                 for (let i = 0; i < firstDay; i++) {
                     html += `<div class="vc-day vc-blank"></div>`;
@@ -1307,7 +1346,7 @@
                     const hasSessions = daySessions.length > 0;
                     const hasSeminar = daySessions.some(s => s.type === 'seminar');
 
-                    let tipLines = daySessions.map(s => {
+                    const tipLines = daySessions.map(s => {
                         const timeLocal = formatTime(s.date, s.time, tz);
                         const meta = TYPE_META[s.type] || {};
                         const badgeInfo = getBadgeInfo(s.type);
@@ -1319,10 +1358,7 @@
                         return `${timeLocal} · ${meta.label||s.type} ${badgeLabel}`;
                     }).join('<br>');
 
-                    const dotTypes = [...new Set(daySessions.map(s => {
-                        const bi = getBadgeInfo(s.type);
-                        return bi.cls;
-                    }))];
+                    const dotTypes = [...new Set(daySessions.map(s => getBadgeInfo(s.type).cls))];
                     const dotHtml = dotTypes.map(cls => {
                         let color = '#fff';
                         if (cls === 'free') color = '#1db954';
@@ -1334,89 +1370,80 @@
                     const semClass = hasSeminar ? ' vc-has-seminar' : '';
                     const evtClass = hasSessions ? ' vc-has-event' : '';
 
-                    html += `<div class="vc-day${evtClass}${semClass}"${hasSessions ? ` data-tip="${tipLines.replace(/"/g,'&quot;')}"` : ''}>
+                    html += `<div class="vc-day${evtClass}${semClass}">
                     <span class="vc-daynum">${day}</span>
                     ${hasSessions ? `<div class="vc-dots">${dotHtml}</div>` : ''}
                     ${hasSessions ? `<div class="vc-tooltip">${tipLines}</div>` : ''}
                 </div>`;
                 }
 
-                html += `</div></div></div>`;
+                html += `</div></div>`;
             });
 
             root.innerHTML = html;
         }
 
-        // ===== ARCHIVE (September only) =====
+        // ===== ARCHIVE (everything before today) =====
         function renderArchive(tz) {
-            const archiveRoot = document.getElementById('archiveRoot');
-            if (!archiveRoot) return;
-
-            const septSessions = sessions.filter(s => s.date.startsWith('2026-09'));
-            if (septSessions.length === 0) {
-                archiveRoot.innerHTML = '<p style="color: var(--muted);">No archived sessions.</p>';
+            const root = document.getElementById('archiveRoot');
+            if (!root) return;
+            if (!past.length) {
+                root.innerHTML = '<p style="color: var(--muted);">No past sessions yet.</p>';
                 return;
             }
-
-            septSessions.sort((a, b) => a.date !== b.date ? a.date.localeCompare(b.date) : (a.time || '').localeCompare(b.time || ''));
-
-            let html = '<ul class="session-list">';
-            septSessions.forEach(s => {
-                const d = new Date(s.date + 'T00:00:00');
-                const dayShort = d.toLocaleDateString('en-AU', { weekday: 'short', timeZone: tz });
-                const dayNum = d.toLocaleDateString('en-AU', { day: 'numeric', timeZone: tz });
-                const monthShort = d.toLocaleDateString('en-AU', { month: 'short', timeZone: tz });
-                const timeLocal = formatTime(s.date, s.time, tz);
-                const meta = TYPE_META[s.type] || {};
-                const badgeInfo = getBadgeInfo(s.type);
-
-                let badgeHtml = '';
-                if (badgeInfo) {
-                    badgeHtml = `<span class="event-badge ${badgeInfo.cls}"><i class="fas ${badgeInfo.icon}"></i> ${badgeInfo.label}</span>`;
-                }
-
-                // Archive: show date, time, title, badge, but no button
-                html += `<li class="session-card ${s.type}">
-                    <div class="sc-date">
-                        <div class="sc-day">${dayShort}</div>
-                        <div class="sc-datenum">${dayNum} ${monthShort}</div>
-                        <div class="sc-time">${timeLocal}</div>
-                    </div>
-                    <div class="sc-main">
-                        <div class="sc-top-row">
-                            <span class="sc-type-label">${meta.label||s.type}</span>
-                            ${badgeHtml}
-                        </div>
-                        <div class="sc-title">${s.title}</div>
-                    </div>
-                    <div class="sc-action"></div>
-                </li>`;
-            });
-            html += '</ul>';
-            archiveRoot.innerHTML = html;
+            root.innerHTML = buildMonthBlocksHtml(past, tz, false);
         }
 
-        // ===== TOGGLE ARCHIVE =====
+        // ===== HEADER + STATS =====
+        function updateHeader() {
+            const range = computeRange(upcoming);
+            document.getElementById('headerSub').textContent = range || 'No upcoming sessions scheduled';
+        }
+
+        function updateStats() {
+            document.getElementById('statTotal').textContent = upcoming.length;
+            document.getElementById('statFree').textContent =
+                upcoming.filter(s => s.type === 'intro').length;
+            const months = new Set(upcoming.map(s => s.date.slice(0, 7)));
+            document.getElementById('statMonths').textContent = months.size;
+        }
+
+        // ===== ARCHIVE TOGGLE =====
+        function updateArchiveToggleText() {
+            const el = document.getElementById('archiveToggle');
+            const sec = document.getElementById('archiveSection');
+            if (!past.length) {
+                el.style.display = 'none';
+                return;
+            }
+            el.style.display = '';
+            const open = sec.style.display === 'block';
+            el.innerHTML = open ?
+                `<i class="fas fa-archive"></i> Hide Past Meetings Archive (${past.length})` :
+                `<i class="fas fa-archive"></i> Past Meetings Archive (${past.length} session${past.length!==1?'s':''})`;
+        }
+
         document.getElementById('archiveToggle').addEventListener('click', function(e) {
             e.preventDefault();
-            const archiveSection = document.getElementById('archiveSection');
-            const toggleLink = this;
-            if (archiveSection.style.display === 'none' || archiveSection.style.display === '') {
-                archiveSection.style.display = 'block';
-                toggleLink.innerHTML = '<i class="fas fa-archive"></i> Hide Past Meetings Archive';
-            } else {
-                archiveSection.style.display = 'none';
-                toggleLink.innerHTML = '<i class="fas fa-archive"></i> Past Meetings Archive (September 2026)';
-            }
+            const sec = document.getElementById('archiveSection');
+            sec.style.display = (sec.style.display === 'block') ? 'none' : 'block';
+            updateArchiveToggleText();
         });
 
-        // ===== TIMEZONE HANDLING =====
+        // ===== TIMEZONE =====
         const tzSelect = document.getElementById('timezone');
-        tzSelect.addEventListener('change', () => {
-            renderCalendar(tzSelect.value);
-            renderVisualCalendar(tzSelect.value);
-            renderArchive(tzSelect.value);
-        });
+
+        function renderAll() {
+            const tz = tzSelect.value;
+            updateHeader();
+            updateStats();
+            renderCalendar(tz);
+            renderVisualCalendar(tz);
+            renderArchive(tz);
+            updateArchiveToggleText();
+        }
+
+        tzSelect.addEventListener('change', renderAll);
 
         (function detectTz() {
             const userTz = Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -1441,10 +1468,9 @@
                 }
             }
             if (matched) tzSelect.value = matched.value;
-            renderCalendar(tzSelect.value);
-            renderVisualCalendar(tzSelect.value);
-            renderArchive(tzSelect.value);
         })();
+
+        renderAll();
     </script>
 </body>
 </html>
