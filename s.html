@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>AccessWorld Events 2026 | Upcoming &amp; Archive</title>
+    <title>AccessWorld Events 2026–2027 | Upcoming &amp; Archive</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
     <style>
@@ -30,6 +30,10 @@
             --c-nlp-bg: rgba(176, 108, 244, 0.07);
             --c-lowtier: #ff8c38;
             --c-lowtier-bg: rgba(255, 140, 56, 0.07);
+            --c-group: #2ec4b6;
+            --c-group-bg: rgba(46, 196, 182, 0.07);
+            --c-thu: #f45b9a;
+            --c-thu-bg: rgba(244, 91, 154, 0.07);
 
             --badge-free-bg: #1db954;
             --badge-free-text: #fff;
@@ -37,11 +41,7 @@
             --badge-members-text: #fff;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: 'DM Sans', sans-serif;
@@ -53,32 +53,23 @@
 
         body::before {
             content: '';
-            position: fixed;
-            inset: 0;
+            position: fixed; inset: 0;
             background:
                 radial-gradient(ellipse 80% 50% at 15% 20%, rgba(201, 168, 76, 0.06) 0%, transparent 60%),
                 radial-gradient(ellipse 60% 40% at 85% 70%, rgba(74, 158, 255, 0.04) 0%, transparent 55%),
                 radial-gradient(ellipse 100% 80% at 50% 0%, rgba(26, 39, 68, 0.9) 0%, transparent 70%);
-            pointer-events: none;
-            z-index: 0;
+            pointer-events: none; z-index: 0;
         }
 
         body::after {
             content: '';
-            position: fixed;
-            inset: 0;
+            position: fixed; inset: 0;
             background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
-            pointer-events: none;
-            z-index: 0;
-            opacity: 0.4;
+            pointer-events: none; z-index: 0; opacity: 0.4;
         }
 
-        .page-wrap {
-            position: relative;
-            z-index: 1;
-        }
+        .page-wrap { position: relative; z-index: 1; }
 
-        /* ===== HEADER ===== */
         header {
             padding: 70px 0 60px;
             text-align: center;
@@ -87,914 +78,440 @@
         }
 
         header::after {
-            content: '';
-            position: absolute;
-            bottom: -1px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 120px;
-            height: 2px;
+            content: ''; position: absolute; bottom: -1px; left: 50%;
+            transform: translateX(-50%); width: 120px; height: 2px;
             background: linear-gradient(to right, transparent, var(--gold), transparent);
         }
 
         .logo-lockup {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 18px;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
+            display: flex; align-items: center; justify-content: center;
+            gap: 18px; margin-bottom: 20px; flex-wrap: wrap;
         }
 
-        .logo-img {
-            height: 64px;
-            filter: drop-shadow(0 0 16px rgba(201, 168, 76, 0.5));
-        }
+        .logo-img { height: 64px; filter: drop-shadow(0 0 16px rgba(201, 168, 76, 0.5)); }
 
         .logo-text {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 2.2rem;
-            font-weight: 900;
+            font-family: 'Montserrat', sans-serif; font-size: 2.2rem; font-weight: 900;
             letter-spacing: 0.12em;
             background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, #a08030 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
+            -webkit-background-clip: text; background-clip: text; color: transparent;
         }
 
         .header-eyebrow {
-            font-family: 'DM Sans', sans-serif;
-            font-size: 0.7rem;
-            font-weight: 600;
-            letter-spacing: 0.25em;
-            text-transform: uppercase;
-            color: var(--gold);
-            margin-bottom: 10px;
-            opacity: 0.8;
+            font-family: 'DM Sans', sans-serif; font-size: 0.7rem; font-weight: 600;
+            letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold);
+            margin-bottom: 10px; opacity: 0.8;
         }
 
         header h1 {
             font-family: 'Cormorant Garamond', serif;
-            font-size: clamp(2rem, 5vw, 3.2rem);
-            font-weight: 600;
-            color: var(--white);
-            letter-spacing: 0.02em;
-            margin-bottom: 8px;
+            font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 600;
+            color: var(--white); letter-spacing: 0.02em; margin-bottom: 8px;
         }
 
         .header-sub {
-            color: var(--muted);
-            font-size: 0.95rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            font-weight: 300;
+            color: var(--muted); font-size: 0.95rem;
+            letter-spacing: 0.08em; text-transform: uppercase; font-weight: 300;
         }
 
-        /* ===== TZ SELECTOR ===== */
         .tz-bar {
-            margin-top: 36px;
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            background: rgba(26, 39, 68, 0.6);
-            border: 1px solid var(--gold-border);
-            padding: 12px 22px;
-            border-radius: 50px;
-            backdrop-filter: blur(8px);
+            margin-top: 36px; display: inline-flex; align-items: center; gap: 12px;
+            background: rgba(26, 39, 68, 0.6); border: 1px solid var(--gold-border);
+            padding: 12px 22px; border-radius: 50px; backdrop-filter: blur(8px);
         }
 
         .tz-bar label {
-            font-size: 0.8rem;
-            letter-spacing: 0.08em;
-            color: var(--gold);
-            font-weight: 500;
-            white-space: nowrap;
+            font-size: 0.8rem; letter-spacing: 0.08em; color: var(--gold);
+            font-weight: 500; white-space: nowrap;
         }
 
-        .tz-bar label i {
-            margin-right: 6px;
-        }
+        .tz-bar label i { margin-right: 6px; }
 
         #timezone {
-            background: transparent;
-            color: var(--white);
-            border: none;
-            font-family: 'DM Sans', sans-serif;
-            font-size: 0.9rem;
-            font-weight: 500;
-            cursor: pointer;
-            outline: none;
-            appearance: none;
-            -webkit-appearance: none;
+            background: transparent; color: var(--white); border: none;
+            font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 500;
+            cursor: pointer; outline: none; appearance: none; -webkit-appearance: none;
             padding-right: 20px;
             background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23C9A84C' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
-            background-repeat: no-repeat;
-            background-position: right 0 center;
+            background-repeat: no-repeat; background-position: right 0 center;
         }
 
-        #timezone option {
-            background: var(--navy);
-        }
+        #timezone option { background: var(--navy); }
 
-        /* ===== CONTAINER ===== */
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 0 24px;
-        }
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
 
-        /* ===== LEGEND ===== */
         .legend {
-            margin: 48px auto 16px;
-            padding: 28px 32px;
-            background: rgba(26, 39, 68, 0.45);
-            border: 1px solid var(--gold-border);
-            border-radius: 16px;
-            backdrop-filter: blur(6px);
+            margin: 48px auto 16px; padding: 28px 32px;
+            background: rgba(26, 39, 68, 0.45); border: 1px solid var(--gold-border);
+            border-radius: 16px; backdrop-filter: blur(6px);
         }
 
         .legend-heading {
-            font-family: 'DM Sans', sans-serif;
-            font-size: 0.68rem;
-            font-weight: 600;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: var(--gold);
-            margin-bottom: 18px;
+            font-family: 'DM Sans', sans-serif; font-size: 0.68rem; font-weight: 600;
+            letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 18px;
         }
 
-        .legend-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px 28px;
-        }
+        .legend-grid { display: flex; flex-wrap: wrap; gap: 10px 28px; }
 
         .legend-item {
-            display: flex;
-            align-items: center;
-            gap: 9px;
-            font-size: 0.82rem;
-            color: var(--muted);
-            font-weight: 400;
+            display: flex; align-items: center; gap: 9px;
+            font-size: 0.82rem; color: var(--muted); font-weight: 400;
         }
 
-        .pip {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            flex-shrink: 0;
-        }
-        .pip.seminar {
-            background: var(--c-seminar);
-            box-shadow: 0 0 6px var(--c-seminar);
-        }
-        .pip.coaching {
-            background: var(--c-coaching);
-            box-shadow: 0 0 6px var(--c-coaching);
-        }
-        .pip.intro {
-            background: var(--c-intro);
-            box-shadow: 0 0 6px var(--c-intro);
-        }
-        .pip.nlp {
-            background: var(--c-nlp);
-            box-shadow: 0 0 6px var(--c-nlp);
-        }
-        .pip.lowtier {
-            background: var(--c-lowtier);
-            box-shadow: 0 0 6px var(--c-lowtier);
-        }
+        .pip { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+        .pip.seminar { background: var(--c-seminar); box-shadow: 0 0 6px var(--c-seminar); }
+        .pip.coaching { background: var(--c-coaching); box-shadow: 0 0 6px var(--c-coaching); }
+        .pip.intro { background: var(--c-intro); box-shadow: 0 0 6px var(--c-intro); }
+        .pip.nlp { background: var(--c-nlp); box-shadow: 0 0 6px var(--c-nlp); }
+        .pip.lowtier { background: var(--c-lowtier); box-shadow: 0 0 6px var(--c-lowtier); }
+        .pip.group { background: var(--c-group); box-shadow: 0 0 6px var(--c-group); }
+        .pip.thu { background: var(--c-thu); box-shadow: 0 0 6px var(--c-thu); }
 
-        /* ===== BADGE SYSTEM ===== */
         .event-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 800;
-            font-size: 0.6rem;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            padding: 3px 10px 3px 8px;
-            border-radius: 30px;
-            line-height: 1.4;
-            white-space: nowrap;
-            border: 1px solid transparent;
-            transition: transform 0.15s;
-            flex-shrink: 0;
+            display: inline-flex; align-items: center; gap: 5px;
+            font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 0.6rem;
+            letter-spacing: 0.1em; text-transform: uppercase;
+            padding: 3px 10px 3px 8px; border-radius: 30px; line-height: 1.4;
+            white-space: nowrap; border: 1px solid transparent;
+            transition: transform 0.15s; flex-shrink: 0;
         }
 
-        .event-badge i {
-            font-size: 0.55rem;
-        }
+        .event-badge i { font-size: 0.55rem; }
 
         .event-badge.free {
-            background: var(--badge-free-bg);
-            color: var(--badge-free-text);
-            border-color: rgba(255, 255, 255, 0.2);
-            box-shadow: 0 0 12px rgba(29, 185, 84, 0.3);
+            background: var(--badge-free-bg); color: var(--badge-free-text);
+            border-color: rgba(255,255,255,0.2); box-shadow: 0 0 12px rgba(29,185,84,0.3);
         }
-
-        .event-badge.free i {
-            color: #fff;
-        }
+        .event-badge.free i { color: #fff; }
 
         .event-badge.members {
-            background: var(--badge-members-bg);
-            color: var(--badge-members-text);
-            border-color: rgba(255, 255, 255, 0.15);
-            box-shadow: 0 0 12px rgba(211, 47, 47, 0.3);
+            background: var(--badge-members-bg); color: var(--badge-members-text);
+            border-color: rgba(255,255,255,0.15); box-shadow: 0 0 12px rgba(211,47,47,0.3);
             animation: pulseRed 2s infinite;
         }
-
-        .event-badge.members i {
-            color: #fff;
-        }
+        .event-badge.members i { color: #fff; }
 
         @keyframes pulseRed {
-            0%,
-            100% {
-                box-shadow: 0 0 12px rgba(211, 47, 47, 0.25);
-            }
-            50% {
-                box-shadow: 0 0 20px rgba(211, 47, 47, 0.5);
-            }
+            0%,100% { box-shadow: 0 0 12px rgba(211,47,47,0.25); }
+            50% { box-shadow: 0 0 20px rgba(211,47,47,0.5); }
         }
 
         .event-badge.paid {
-            background: rgba(255, 140, 56, 0.2);
-            color: var(--c-lowtier);
-            border-color: rgba(255, 140, 56, 0.25);
+            background: rgba(255,140,56,0.2); color: var(--c-lowtier);
+            border-color: rgba(255,140,56,0.25);
         }
+        .event-badge.paid i { color: var(--c-lowtier); }
 
-        .event-badge.paid i {
-            color: var(--c-lowtier);
-        }
+        #calendarRoot { padding: 20px 0 80px; }
 
-        /* ===== CALENDAR ===== */
-        #calendarRoot {
-            padding: 20px 0 80px;
-        }
-
-        /* ===== MONTH BLOCK ===== */
-        .month-block {
-            margin-bottom: 48px;
-            animation: fadeUp 0.4s ease both;
-        }
+        .month-block { margin-bottom: 48px; animation: fadeUp 0.4s ease both; }
 
         @keyframes fadeUp {
-            from {
-                opacity: 0;
-                transform: translateY(16px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .month-header {
-            display: flex;
-            align-items: baseline;
-            justify-content: space-between;
-            padding-bottom: 14px;
-            border-bottom: 1px solid rgba(201, 168, 76, 0.2);
-            margin-bottom: 16px;
-            flex-wrap: wrap;
-            gap: 8px;
+            display: flex; align-items: baseline; justify-content: space-between;
+            padding-bottom: 14px; border-bottom: 1px solid rgba(201,168,76,0.2);
+            margin-bottom: 16px; flex-wrap: wrap; gap: 8px;
         }
 
         .month-name {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 2rem;
-            font-weight: 700;
-            color: var(--white);
-            letter-spacing: 0.03em;
+            font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 700;
+            color: var(--white); letter-spacing: 0.03em;
         }
 
         .month-count {
-            font-size: 0.72rem;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            color: var(--muted);
-            font-weight: 500;
+            font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase;
+            color: var(--muted); font-weight: 500;
         }
 
         .seminar-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: linear-gradient(135deg, rgba(201, 168, 76, 0.2), rgba(201, 168, 76, 0.08));
-            border: 1px solid rgba(201, 168, 76, 0.4);
-            color: var(--gold-light);
-            font-size: 0.68rem;
-            font-weight: 700;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            padding: 4px 12px;
-            border-radius: 20px;
+            display: inline-flex; align-items: center; gap: 6px;
+            background: linear-gradient(135deg, rgba(201,168,76,0.2), rgba(201,168,76,0.08));
+            border: 1px solid rgba(201,168,76,0.4); color: var(--gold-light);
+            font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em;
+            text-transform: uppercase; padding: 4px 12px; border-radius: 20px;
         }
 
-        /* ===== SESSION CARDS ===== */
-        .session-list {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
+        .session-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
 
         .session-card {
-            display: grid;
-            grid-template-columns: 120px 1fr auto;
-            align-items: center;
-            gap: 0;
-            background: rgba(26, 39, 68, 0.35);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            border-radius: 12px;
-            overflow: hidden;
+            display: grid; grid-template-columns: 120px 1fr auto;
+            align-items: center; gap: 0;
+            background: rgba(26,39,68,0.35);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 12px; overflow: hidden;
             transition: border-color 0.2s, background 0.2s, transform 0.15s;
             position: relative;
         }
 
         .session-card::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 0;
-            bottom: 0;
-            width: 3px;
-            border-radius: 12px 0 0 12px;
+            content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+            width: 3px; border-radius: 12px 0 0 12px;
         }
 
-        .session-card.seminar {
-            --accent: var(--c-seminar);
-            background: var(--c-seminar-bg);
-        }
-        .session-card.coaching {
-            --accent: var(--c-coaching);
-            background: var(--c-coaching-bg);
-        }
-        .session-card.intro {
-            --accent: var(--c-intro);
-            background: var(--c-intro-bg);
-        }
-        .session-card.nlp {
-            --accent: var(--c-nlp);
-            background: var(--c-nlp-bg);
-        }
-        .session-card.lowtier {
-            --accent: var(--c-lowtier);
-            background: var(--c-lowtier-bg);
-        }
+        .session-card.seminar { --accent: var(--c-seminar); background: var(--c-seminar-bg); }
+        .session-card.coaching { --accent: var(--c-coaching); background: var(--c-coaching-bg); }
+        .session-card.intro { --accent: var(--c-intro); background: var(--c-intro-bg); }
+        .session-card.nlp { --accent: var(--c-nlp); background: var(--c-nlp-bg); }
+        .session-card.lowtier { --accent: var(--c-lowtier); background: var(--c-lowtier-bg); }
+        .session-card.group { --accent: var(--c-group); background: var(--c-group-bg); }
+        .session-card.thu { --accent: var(--c-thu); background: var(--c-thu-bg); }
 
-        .session-card::before {
-            background: var(--accent, transparent);
-        }
+        .session-card::before { background: var(--accent, transparent); }
 
         .session-card:hover {
-            border-color: rgba(201, 168, 76, 0.25);
-            transform: translateX(2px);
+            border-color: rgba(201,168,76,0.25); transform: translateX(2px);
         }
 
-        /* date col */
-        .sc-date {
-            padding: 16px 16px 16px 22px;
-            border-right: 1px solid rgba(255, 255, 255, 0.05);
-        }
+        .sc-date { padding: 16px 16px 16px 22px; border-right: 1px solid rgba(255,255,255,0.05); }
 
         .sc-day {
-            font-size: 0.65rem;
-            font-weight: 600;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            color: var(--muted);
-            line-height: 1;
-            margin-bottom: 4px;
+            font-size: 0.65rem; font-weight: 600; letter-spacing: 0.15em;
+            text-transform: uppercase; color: var(--muted); line-height: 1; margin-bottom: 4px;
         }
 
         .sc-datenum {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 1.1rem;
-            font-weight: 700;
-            color: var(--white);
-            line-height: 1;
+            font-family: 'Montserrat', sans-serif; font-size: 1.1rem; font-weight: 700;
+            color: var(--white); line-height: 1;
         }
 
         .sc-time {
-            font-size: 0.72rem;
-            color: var(--accent, var(--muted));
-            font-weight: 500;
-            margin-top: 5px;
-            letter-spacing: 0.04em;
+            font-size: 0.72rem; color: var(--accent, var(--muted));
+            font-weight: 500; margin-top: 5px; letter-spacing: 0.04em;
         }
 
-        /* main col */
-        .sc-main {
-            padding: 16px 20px;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
+        .sc-main { padding: 16px 20px; flex: 1; display: flex; flex-direction: column; gap: 4px; }
 
-        .sc-top-row {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 8px 12px;
-        }
+        .sc-top-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
 
         .sc-type-label {
-            font-size: 0.62rem;
-            font-weight: 700;
-            letter-spacing: 0.18em;
-            text-transform: uppercase;
-            color: var(--accent, var(--muted));
-            opacity: 0.85;
-            flex-shrink: 0;
+            font-size: 0.62rem; font-weight: 700; letter-spacing: 0.18em;
+            text-transform: uppercase; color: var(--accent, var(--muted));
+            opacity: 0.85; flex-shrink: 0;
         }
 
-        .sc-title {
-            font-size: 0.92rem;
-            font-weight: 500;
-            color: var(--off-white);
-            line-height: 1.35;
-        }
+        .sc-title { font-size: 0.92rem; font-weight: 500; color: var(--off-white); line-height: 1.35; }
 
-        /* button col */
-        .sc-action {
-            padding: 16px 20px;
-        }
+        .sc-action { padding: 16px 20px; }
 
         .sc-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 8px 16px;
-            border-radius: 30px;
-            text-decoration: none;
-            font-size: 0.72rem;
-            font-weight: 600;
-            letter-spacing: 0.06em;
-            white-space: nowrap;
-            border: 1px solid var(--accent, rgba(255, 255, 255, 0.2));
-            color: var(--accent, var(--off-white));
-            background: transparent;
-            transition: all 0.2s;
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 8px 16px; border-radius: 30px; text-decoration: none;
+            font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em;
+            white-space: nowrap; border: 1px solid var(--accent, rgba(255,255,255,0.2));
+            color: var(--accent, var(--off-white)); background: transparent; transition: all 0.2s;
         }
 
-        .sc-btn:hover {
-            background: var(--accent);
-            color: var(--navy-deep);
-        }
+        .sc-btn:hover { background: var(--accent); color: var(--navy-deep); }
+        .sc-btn i { font-size: 0.65rem; }
 
-        .sc-btn i {
-            font-size: 0.65rem;
-        }
+        .session-card.seminar { border-color: rgba(201,168,76,0.2); }
+        .session-card.seminar .sc-datenum { color: var(--gold-light); }
 
-        /* ===== SEMINAR HIGHLIGHT ===== */
-        .session-card.seminar {
-            border-color: rgba(201, 168, 76, 0.2);
-        }
-
-        .session-card.seminar .sc-datenum {
-            color: var(--gold-light);
-        }
-
-        /* ===== FOOTER ===== */
         footer {
-            border-top: 1px solid var(--gold-border);
-            padding: 50px 24px;
-            text-align: center;
-            position: relative;
+            border-top: 1px solid var(--gold-border); padding: 50px 24px;
+            text-align: center; position: relative;
         }
 
         footer::before {
-            content: '';
-            position: absolute;
-            top: -1px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 80px;
-            height: 2px;
+            content: ''; position: absolute; top: -1px; left: 50%;
+            transform: translateX(-50%); width: 80px; height: 2px;
             background: linear-gradient(to right, transparent, var(--gold), transparent);
         }
 
         .footer-logo-wrap {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            margin-bottom: 16px;
+            display: flex; align-items: center; justify-content: center;
+            gap: 12px; margin-bottom: 16px;
         }
 
-        .footer-img {
-            height: 32px;
-            opacity: 0.7;
-        }
+        .footer-img { height: 32px; opacity: 0.7; }
 
         .footer-name {
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 900;
-            font-size: 1rem;
-            letter-spacing: 0.15em;
-            color: var(--gold);
-            opacity: 0.7;
+            font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 1rem;
+            letter-spacing: 0.15em; color: var(--gold); opacity: 0.7;
         }
 
-        .footer-copy {
-            font-size: 0.78rem;
-            color: var(--muted);
-            line-height: 1.8;
-        }
-
-        .footer-copy a {
-            color: var(--gold);
-            text-decoration: none;
-            opacity: 0.85;
-        }
-
-        .footer-copy a:hover {
-            opacity: 1;
-            text-decoration: underline;
-        }
+        .footer-copy { font-size: 0.78rem; color: var(--muted); line-height: 1.8; }
+        .footer-copy a { color: var(--gold); text-decoration: none; opacity: 0.85; }
+        .footer-copy a:hover { opacity: 1; text-decoration: underline; }
 
         .footer-social {
-            margin-top: 18px;
-            display: flex;
-            justify-content: center;
-            gap: 18px;
-            font-size: 1.1rem;
+            margin-top: 18px; display: flex; justify-content: center;
+            gap: 18px; font-size: 1.1rem;
         }
 
-        .footer-social a {
-            color: var(--muted);
-            transition: color 0.2s;
-        }
+        .footer-social a { color: var(--muted); transition: color 0.2s; }
+        .footer-social a:hover { color: var(--gold); }
 
-        .footer-social a:hover {
-            color: var(--gold);
-        }
-
-        /* ===== RESPONSIVE ===== */
         @media (max-width: 680px) {
-            .session-card {
-                grid-template-columns: 1fr;
-            }
+            .session-card { grid-template-columns: 1fr; }
             .sc-date {
-                border-right: none;
-                border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-                display: flex;
-                gap: 12px;
-                align-items: baseline;
-                padding: 12px 16px 12px 22px;
+                border-right: none; border-bottom: 1px solid rgba(255,255,255,0.05);
+                display: flex; gap: 12px; align-items: baseline; padding: 12px 16px 12px 22px;
             }
-            .sc-day {
-                margin-bottom: 0;
-            }
-            .sc-datenum {
-                font-size: 0.9rem;
-            }
-            .sc-time {
-                margin-top: 0;
-                margin-left: auto;
-            }
-            .sc-action {
-                padding: 12px 16px;
-            }
-            .sc-top-row {
-                flex-wrap: wrap;
-            }
-            .event-badge {
-                font-size: 0.55rem;
-                padding: 2px 8px 2px 6px;
-            }
+            .sc-day { margin-bottom: 0; }
+            .sc-datenum { font-size: 0.9rem; }
+            .sc-time { margin-top: 0; margin-left: auto; }
+            .sc-action { padding: 12px 16px; }
+            .sc-top-row { flex-wrap: wrap; }
+            .event-badge { font-size: 0.55rem; padding: 2px 8px 2px 6px; }
         }
 
         @media (max-width: 500px) {
-            header {
-                padding: 50px 0 40px;
-            }
-            .logo-text {
-                font-size: 1.6rem;
-            }
-            .tz-bar {
-                flex-direction: column;
-                gap: 8px;
-                border-radius: 16px;
-            }
+            header { padding: 50px 0 40px; }
+            .logo-text { font-size: 1.6rem; }
+            .tz-bar { flex-direction: column; gap: 8px; border-radius: 16px; }
         }
 
-        /* ===== STAT BAR ===== */
         .stat-bar {
-            display: flex;
-            justify-content: center;
-            gap: 40px;
-            flex-wrap: wrap;
-            margin: 40px 0 8px;
+            display: flex; justify-content: center; gap: 40px;
+            flex-wrap: wrap; margin: 40px 0 8px;
         }
 
-        .stat-item {
-            text-align: center;
-        }
+        .stat-item { text-align: center; }
 
         .stat-num {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 1.8rem;
-            font-weight: 900;
-            color: var(--gold);
-            display: block;
-            line-height: 1;
+            font-family: 'Montserrat', sans-serif; font-size: 1.8rem; font-weight: 900;
+            color: var(--gold); display: block; line-height: 1;
         }
 
         .stat-label {
-            font-size: 0.68rem;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: var(--muted);
-            margin-top: 4px;
+            font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase;
+            color: var(--muted); margin-top: 4px;
         }
 
-        /* ===== VISUAL CALENDAR ===== */
         .vc-section {
-            padding: 70px 0 20px;
-            border-top: 1px solid var(--gold-border);
-            position: relative;
+            padding: 70px 0 20px; border-top: 1px solid var(--gold-border); position: relative;
         }
 
-        .vc-section-header {
-            margin-bottom: 36px;
-        }
+        .vc-section-header { margin-bottom: 36px; }
 
         .vc-section-title {
             font-family: 'Cormorant Garamond', serif;
-            font-size: clamp(1.6rem, 3.5vw, 2.4rem);
-            font-weight: 600;
-            color: var(--white);
-            letter-spacing: 0.02em;
-            margin-bottom: 8px;
+            font-size: clamp(1.6rem, 3.5vw, 2.4rem); font-weight: 600;
+            color: var(--white); letter-spacing: 0.02em; margin-bottom: 8px;
         }
 
-        .vc-section-sub {
-            font-size: 0.82rem;
-            color: var(--muted);
-        }
+        .vc-section-sub { font-size: 0.82rem; color: var(--muted); }
 
         .vc-grid-wrap {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 18px;
-            padding-bottom: 60px;
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 18px; padding-bottom: 60px;
         }
 
         .vc-month {
-            background: rgba(26, 39, 68, 0.4);
-            border: 1px solid rgba(255, 255, 255, 0.07);
-            border-radius: 14px;
-            padding: 20px 16px;
-            backdrop-filter: blur(4px);
+            background: rgba(26,39,68,0.4); border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 14px; padding: 20px 16px; backdrop-filter: blur(4px);
             transition: border-color 0.2s;
         }
 
-        .vc-month:hover {
-            border-color: rgba(201, 168, 76, 0.2);
-        }
+        .vc-month:hover { border-color: rgba(201,168,76,0.2); }
 
         .vc-month-name {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 0.82rem;
-            font-weight: 800;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: var(--gold);
-            margin-bottom: 14px;
-            display: flex;
-            align-items: baseline;
-            gap: 8px;
+            font-family: 'Montserrat', sans-serif; font-size: 0.82rem; font-weight: 800;
+            letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold);
+            margin-bottom: 14px; display: flex; align-items: baseline; gap: 8px;
         }
 
-        .vc-month-name span {
-            font-weight: 400;
-            opacity: 0.45;
-            font-size: 0.7rem;
-            letter-spacing: 0.05em;
-        }
+        .vc-month-name span { font-weight: 400; opacity: 0.45; font-size: 0.7rem; letter-spacing: 0.05em; }
 
-        .vc-dow-row {
-            display: grid;
-            grid-template-columns: repeat(7, 1fr);
-            margin-bottom: 4px;
-        }
+        .vc-dow-row { display: grid; grid-template-columns: repeat(7, 1fr); margin-bottom: 4px; }
 
         .vc-dow {
-            text-align: center;
-            font-size: 0.55rem;
-            font-weight: 700;
-            letter-spacing: 0.07em;
-            text-transform: uppercase;
-            color: var(--muted);
-            padding-bottom: 5px;
+            text-align: center; font-size: 0.55rem; font-weight: 700;
+            letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); padding-bottom: 5px;
         }
 
-        .vc-days {
-            display: grid;
-            grid-template-columns: repeat(7, 1fr);
-            gap: 2px;
-        }
+        .vc-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
 
         .vc-day {
-            position: relative;
-            aspect-ratio: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            border-radius: 6px;
-            cursor: default;
-            transition: background 0.15s;
+            position: relative; aspect-ratio: 1; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; border-radius: 6px;
+            cursor: default; transition: background 0.15s;
         }
 
-        .vc-blank {
-            pointer-events: none;
-        }
+        .vc-blank { pointer-events: none; }
 
-        .vc-day.vc-has-event {
-            background: rgba(255, 255, 255, 0.05);
-            cursor: pointer;
-        }
-
-        .vc-day.vc-has-event:hover {
-            background: rgba(201, 168, 76, 0.12);
-            z-index: 20;
-        }
+        .vc-day.vc-has-event { background: rgba(255,255,255,0.05); cursor: pointer; }
+        .vc-day.vc-has-event:hover { background: rgba(201,168,76,0.12); z-index: 20; }
 
         .vc-day.vc-has-seminar {
-            background: rgba(201, 168, 76, 0.12);
-            border: 1px solid rgba(201, 168, 76, 0.35);
+            background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.35);
         }
-
-        .vc-day.vc-has-seminar:hover {
-            background: rgba(201, 168, 76, 0.22);
-        }
+        .vc-day.vc-has-seminar:hover { background: rgba(201,168,76,0.22); }
 
         .vc-daynum {
-            font-family: 'DM Sans', sans-serif;
-            font-size: 0.67rem;
-            font-weight: 400;
-            color: rgba(232, 230, 223, 0.4);
-            line-height: 1;
+            font-family: 'DM Sans', sans-serif; font-size: 0.67rem; font-weight: 400;
+            color: rgba(232,230,223,0.4); line-height: 1;
         }
 
-        .vc-day.vc-has-event .vc-daynum {
-            font-weight: 700;
-            color: var(--white);
-            font-size: 0.72rem;
-        }
-
-        .vc-day.vc-has-seminar .vc-daynum {
-            color: var(--gold-light);
-        }
+        .vc-day.vc-has-event .vc-daynum { font-weight: 700; color: var(--white); font-size: 0.72rem; }
+        .vc-day.vc-has-seminar .vc-daynum { color: var(--gold-light); }
 
         .vc-dots {
-            display: flex;
-            gap: 2px;
-            flex-wrap: wrap;
-            justify-content: center;
-            margin-top: 3px;
+            display: flex; gap: 2px; flex-wrap: wrap; justify-content: center; margin-top: 3px;
         }
 
-        .vc-dot {
-            width: 4px;
-            height: 4px;
-            border-radius: 50%;
-            display: block;
-        }
+        .vc-dot { width: 4px; height: 4px; border-radius: 50%; display: block; }
 
-        .vc-dot.free-dot {
-            background: var(--badge-free-bg);
-            box-shadow: 0 0 6px rgba(29, 185, 84, 0.5);
-        }
+        .vc-dot.free-dot { background: var(--badge-free-bg); box-shadow: 0 0 6px rgba(29,185,84,0.5); }
+        .vc-dot.members-dot { background: var(--badge-members-bg); box-shadow: 0 0 6px rgba(211,47,47,0.5); }
 
-        .vc-dot.members-dot {
-            background: var(--badge-members-bg);
-            box-shadow: 0 0 6px rgba(211, 47, 47, 0.5);
-        }
-
-        /* Tooltip */
         .vc-tooltip {
-            display: none;
-            position: absolute;
-            bottom: calc(100% + 10px);
-            left: 50%;
-            transform: translateX(-50%);
-            background: #0a1020;
-            border: 1px solid var(--gold-border);
-            border-radius: 10px;
-            padding: 10px 14px;
-            font-size: 0.7rem;
-            color: var(--off-white);
-            white-space: nowrap;
-            z-index: 200;
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
-            line-height: 1.9;
-            pointer-events: none;
-            min-width: 180px;
+            display: none; position: absolute; bottom: calc(100% + 10px); left: 50%;
+            transform: translateX(-50%); background: #0a1020;
+            border: 1px solid var(--gold-border); border-radius: 10px;
+            padding: 10px 14px; font-size: 0.7rem; color: var(--off-white);
+            white-space: nowrap; z-index: 200; box-shadow: 0 12px 32px rgba(0,0,0,0.6);
+            line-height: 1.9; pointer-events: none; min-width: 180px;
         }
 
         .vc-tooltip::after {
-            content: '';
-            position: absolute;
-            top: 100%;
-            left: 50%;
-            transform: translateX(-50%);
-            border: 5px solid transparent;
-            border-top-color: rgba(201, 168, 76, 0.3);
+            content: ''; position: absolute; top: 100%; left: 50%;
+            transform: translateX(-50%); border: 5px solid transparent;
+            border-top-color: rgba(201,168,76,0.3);
         }
 
-        .vc-day:hover .vc-tooltip {
-            display: block;
-        }
+        .vc-day:hover .vc-tooltip { display: block; }
 
         .vc-day:nth-child(7n+1) .vc-tooltip,
-        .vc-day:nth-child(7n+2) .vc-tooltip {
-            left: 0;
-            transform: none;
-        }
+        .vc-day:nth-child(7n+2) .vc-tooltip { left: 0; transform: none; }
 
         .vc-day:nth-child(7n) .vc-tooltip,
-        .vc-day:nth-child(7n-1) .vc-tooltip {
-            left: auto;
-            right: 0;
-            transform: none;
-        }
+        .vc-day:nth-child(7n-1) .vc-tooltip { left: auto; right: 0; transform: none; }
 
-        /* Tooltip badge inside visual cal */
         .vc-tip-badge {
-            display: inline-block;
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 800;
-            font-size: 0.5rem;
-            letter-spacing: 0.08em;
-            padding: 1px 7px;
-            border-radius: 20px;
-            margin-left: 4px;
-            vertical-align: middle;
-            line-height: 1.5;
+            display: inline-block; font-family: 'Montserrat', sans-serif; font-weight: 800;
+            font-size: 0.5rem; letter-spacing: 0.08em; padding: 1px 7px;
+            border-radius: 20px; margin-left: 4px; vertical-align: middle; line-height: 1.5;
         }
 
-        .vc-tip-badge.free {
-            background: var(--badge-free-bg);
-            color: #fff;
-        }
-
-        .vc-tip-badge.members {
-            background: var(--badge-members-bg);
-            color: #fff;
-        }
-
-        .vc-tip-badge.paid {
-            background: rgba(255, 140, 56, 0.25);
-            color: var(--c-lowtier);
-        }
+        .vc-tip-badge.free { background: var(--badge-free-bg); color: #fff; }
+        .vc-tip-badge.members { background: var(--badge-members-bg); color: #fff; }
+        .vc-tip-badge.paid { background: rgba(255,140,56,0.25); color: var(--c-lowtier); }
 
         .vc-legend {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px 22px;
-            margin-bottom: 28px;
-            padding: 14px 20px;
-            background: rgba(26, 39, 68, 0.3);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            border-radius: 10px;
+            display: flex; flex-wrap: wrap; gap: 8px 22px; margin-bottom: 28px;
+            padding: 14px 20px; background: rgba(26,39,68,0.3);
+            border: 1px solid rgba(255,255,255,0.06); border-radius: 10px;
         }
 
         .vc-legend-item {
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            font-size: 0.75rem;
-            color: var(--muted);
+            display: flex; align-items: center; gap: 7px;
+            font-size: 0.75rem; color: var(--muted);
         }
 
-        /* Archive section */
-        #archiveSection {
-            display: none;
-        }
-        #archiveSection .session-list {
-            max-width: 100%;
-        }
+        #archiveSection { display: none; }
+        #archiveSection .session-list { max-width: 100%; }
+
         .archive-note {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.72rem;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: var(--muted);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 30px;
-            padding: 5px 14px;
-            margin-bottom: 24px;
+            display: inline-flex; align-items: center; gap: 8px;
+            font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+            color: var(--muted); border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 30px; padding: 5px 14px; margin-bottom: 24px;
         }
     </style>
 </head>
@@ -1057,6 +574,8 @@
                     <div class="legend-item"><span class="pip intro"></span> Introduction Webinar (Zoom)</div>
                     <div class="legend-item"><span class="pip nlp"></span> NLP Tool Dev for Coaches &amp; Trainers</div>
                     <div class="legend-item"><span class="pip lowtier"></span> Low-tier Programs (Unlock / WC Coach)</div>
+                    <div class="legend-item"><span class="pip group"></span> 4-Hour Group Session</div>
+                    <div class="legend-item"><span class="pip thu"></span> Monthly Thursday Session</div>
                 </div>
             </div>
 
@@ -1064,7 +583,6 @@
 
         </main>
 
-        <!-- ===== VISUAL CALENDAR ===== -->
         <section class="vc-section">
             <div class="container">
                 <div class="vc-section-header">
@@ -1076,7 +594,6 @@
             </div>
         </section>
 
-        <!-- ===== ARCHIVE SECTION ===== -->
         <section id="archiveSection" style="padding: 40px 0 20px; border-top: 1px solid var(--gold-border); margin-top: 30px;">
             <div class="container">
                 <h2 class="vc-section-title" style="margin-bottom: 12px;">Past Meetings Archive</h2>
@@ -1092,8 +609,8 @@
                 <span class="footer-name">ACCESSWORLD</span>
             </div>
             <div class="footer-copy">
-                <p>AccessWorld Events Schedule &middot; 2026</p>
-                <p>&copy; 2026 AccessWorld Seminars &nbsp;|&nbsp;
+                <p>AccessWorld Events Schedule &middot; 2026–2027</p>
+                <p>&copy; 2026–2027 AccessWorld Seminars &nbsp;|&nbsp;
                     Introduction Webinars: <a href="https://accessworldseminars-ship-it.github.io/results/zoomlink" target="_blank">Zoom link</a>
                     &nbsp;|&nbsp; Member docs for Coaching &amp; NLP
                 </p>
@@ -1113,7 +630,6 @@
     </div><!-- page-wrap -->
 
     <script>
-        // ----- LINKS -----
         const ZOOM_LINK = "https://accessworldseminars-ship-it.github.io/results/zoomlink";
         const GROUP_LINK = "https://docs.google.com/document/d/1Twxj6syLJJxBD3Z5hu31U8omuihOS5k1VgFgunhbGGg/edit?usp=drivesdk";
         const NLP_LINK =
@@ -1128,22 +644,23 @@
             intro: { label: 'Introduction Webinar', btn: 'Join Zoom', icon: 'fa-video' },
             nlp: { label: 'NLP Tool Dev Training', btn: 'NLP resources', icon: 'fa-brain' },
             lowtier: { label: 'Low-tier Program', btn: 'Register', icon: 'fa-ticket' },
+            group: { label: '4-Hour Group Session', btn: 'Details', icon: 'fa-layer-group' },
+            thu: { label: 'Monthly Thursday Session', btn: 'Details', icon: 'fa-calendar-day' },
         };
 
         function getBadgeInfo(type) {
-            if (type === 'intro') {
-                return { cls: 'free', label: 'FREE', icon: 'fa-gift' };
-            }
-            if (type === 'coaching' || type === 'nlp' || type === 'seminar') {
+            if (type === 'intro') return { cls: 'free', label: 'FREE', icon: 'fa-gift' };
+            if (type === 'coaching' || type === 'nlp' || type === 'seminar' || type === 'group' || type === 'thu')
                 return { cls: 'members', label: 'MEMBERS ONLY', icon: 'fa-lock' };
-            }
             return { cls: 'paid', label: 'PAID', icon: 'fa-ticket' };
         }
 
         // ----- SESSIONS -----
-        // Times are stored in the organisers' base time (Australia/Sydney friendly).
+        // 2027 rules applied:
+        //  - No Thursday session in seminar months (Feb, May, Aug, Nov)
+        //  - December is a wind-down month: no seminar, no Thursday, no group session; last two weeks clear
         const sessions = [
-            // SEPTEMBER
+            // ===== 2026 =====
             { date: "2026-09-04", time: "09:00", type: "coaching", title: "Group Coaching and Mentoring Session", link: GROUP_LINK },
             { date: "2026-09-04", time: "11:00", type: "intro", title: "Introduction Webinar – Increase Your Influence", link: ZOOM_LINK },
             { date: "2026-09-10", time: "19:00", type: "coaching", title: "Group Coaching and Mentoring Session", link: GROUP_LINK },
@@ -1151,7 +668,6 @@
             { date: "2026-09-11", time: "11:00", type: "intro", title: "Introduction Webinar – Increase Your Influence", link: ZOOM_LINK },
             { date: "2026-09-17", time: "19:00", type: "nlp", title: "NLP Tool Development Training for Coaches and Trainers", link: NLP_LINK },
             { date: "2026-09-18", time: "09:00", type: "lowtier", title: "How to Become a World-Class Coach ($49)", link: WCCOACH_LINK },
-            // OCTOBER
             { date: "2026-10-08", time: "19:00", type: "intro", title: "Introduction Webinar – Master Your Memory", link: ZOOM_LINK },
             { date: "2026-10-09", time: "09:00", type: "coaching", title: "Group Coaching and Mentoring Session", link: GROUP_LINK },
             { date: "2026-10-09", time: "11:00", type: "intro", title: "Introduction Webinar – Master Your Memory", link: ZOOM_LINK },
@@ -1160,26 +676,124 @@
             { date: "2026-10-23", time: "11:00", type: "intro", title: "Introduction Webinar – Master Your Memory", link: ZOOM_LINK },
             { date: "2026-10-29", time: "19:00", type: "nlp", title: "NLP Tool Development Training for Coaches and Trainers", link: NLP_LINK },
             { date: "2026-10-30", time: "07:00", type: "lowtier", title: "Unlock Your Incredible Self (6 hour event)", link: UNLOCK_LINK },
-            // NOVEMBER
             { date: "2026-11-05", time: "07:00", type: "seminar", title: "Life Skills Day 1 (2-Day Seminar)", link: SEMINAR_LINK },
             { date: "2026-11-06", time: "07:00", type: "seminar", title: "Life Skills Day 2 (2-Day Seminar)", link: SEMINAR_LINK },
             { date: "2026-11-13", time: "09:00", type: "coaching", title: "Group Coaching and Mentoring Session", link: GROUP_LINK },
             { date: "2026-11-13", time: "11:00", type: "intro", title: "Introduction Webinar – Learn About Nervous System Reprogramming", link: ZOOM_LINK },
             { date: "2026-11-26", time: "20:00", type: "coaching", title: "Group Coaching and Mentoring Session", link: GROUP_LINK },
             { date: "2026-11-27", time: "07:00", type: "coaching", title: "Group Coaching and Mentoring Session", link: GROUP_LINK },
-            // DECEMBER
             { date: "2026-12-03", time: "19:00", type: "intro", title: "Introduction Webinar – Learn About Nervous System Reprogramming", link: ZOOM_LINK },
             { date: "2026-12-04", time: "09:00", type: "coaching", title: "Group Coaching and Mentoring Session", link: GROUP_LINK },
             { date: "2026-12-04", time: "11:00", type: "intro", title: "Introduction Webinar – Learn About Nervous System Reprogramming", link: ZOOM_LINK },
             { date: "2026-12-10", time: "19:00", type: "coaching", title: "Group Coaching and Mentoring Session", link: GROUP_LINK },
             { date: "2026-12-11", time: "09:00", type: "nlp", title: "NLP Tool Development Training for Coaches and Trainers", link: NLP_LINK },
             { date: "2026-12-11", time: "11:00", type: "intro", title: "Introduction Webinar – Learn About Nervous System Reprogramming", link: ZOOM_LINK },
-            { date: "2026-12-17", time: "19:00", type: "nlp", title: "NLP Tool Development Training for Coaches and Trainers", link: NLP_LINK }
+            { date: "2026-12-17", time: "19:00", type: "nlp", title: "NLP Tool Development Training for Coaches and Trainers", link: NLP_LINK },
+
+            // ===== 2027 =====
+            // JANUARY
+            { date: "2027-01-08", time: "07:00", type: "lowtier", title: "How to Become a World-Class Coach (4-hour session)", link: WCCOACH_LINK },
+            { date: "2027-01-15", time: "09:00", type: "coaching", title: "Group Coaching and Mentoring Session", link: GROUP_LINK },
+            { date: "2027-01-15", time: "11:00", type: "intro", title: "Free Introduction Webinar", link: ZOOM_LINK },
+            { date: "2027-01-22", time: "09:00", type: "coaching", title: "Group Coaching and Mentoring Session", link: GROUP_LINK },
+            { date: "2027-01-22", time: "11:00", type: "intro", title: "Free Introduction Webinar", link: ZOOM_LINK },
+            { date: "2027-01-28", time: "07:00", type: "thu", title: "Monthly Thursday Session", link: GROUP_LINK },
+            { date: "2027-01-29", time: "07:00", type: "group", title: "4-Hour Group Session", link: GROUP_LINK },
+
+            // FEBRUARY (Seminar month – NSR; no Thursday, no group)
+            { date: "2027-02-05", time: "09:00", type: "coaching", title: "Group Coaching and Mentoring Session", link: GROUP_LINK },
+            { date: "2027-02-05", time: "11:00", type: "intro", title: "Free Introduction Webinar", link: ZOOM_LINK },
+            { date: "2027-02-12", time: "09:00", type: "coaching", title: "Group Coaching and Mentoring Session", link: GROUP_LINK },
+            { date: "2027-02-12", time: "11:00", type: "intro", title: "Free Introduction Webinar", link: ZOOM_LINK },
+            { date: "2027-02-18", time: "07:00", type: "seminar", title: "Nervous System Reprogramming — Day 1 (2-Day Seminar)", link: SEMINAR_LINK },
+            { date: "2027-02-19", time: "07:00", type: "seminar", title: "Nervous System Reprogramming — Day 2 (2-Day Seminar)", link: SEMINAR_LINK },
+
+            // MARCH
+            { date: "2027-03-05", time: "09:00", type: "coaching", title: "Group Coaching and Mentoring Session", link: GROUP_LINK },
+            { date: "2027-03-05", time: "11:00", type: "intro", title: "Free Introduction Webinar", link: ZOOM_LINK },
+            { date: "2027-03-12", time: "09:00", type: "coaching", title: "Group Coaching and Mentoring Session", link: GROUP_LINK },
+            { date: "2027-03-12", time: "11:00", type: "intro", title: "Free Introduction Webinar", link: ZOOM_LINK },
+            { date: "2027-03-19", time: "07:00", type: "lowtier", title: "Unlock Your Incredible Self (6-hour event)", link: UNLOCK_LINK },
+            { date: "2027-03-25", time: "07:00", type: "thu", title: "Monthly Thursday Session", link: GROUP_LINK },
+            { date: "2027-03-26", time: "07:00", type: "group", title: "4-Hour Group Session", link: GROUP_LINK },
+
+            // APRIL
+            { date: "2027-04-02", time: "09:00", type: "coaching", title: "Group Coaching and Mentoring Session", link: GROUP_LINK },
+            { date: "2027-04-02", time: "11:00", type: "intro", title: "Free Introduction Webinar", link: ZOOM_LINK },
+            { date: "2027-04-09", time: "09:00", type: "coaching", title: "Group Coaching and Mentoring Session", link: GROUP_LINK },
+            { date: "2027-04-09", time: "11:00", type: "intro", title: "Free Introduction Webinar", link: ZOOM_LINK },
+            { date: "2027-04-16", time: "07:00", type: "lowtier", title: "How to Become a World-Class Coach (4-hour session)", link: WCCOACH_LINK },
+            { date: "2027-04-23", time: "07:00", type: "group", title: "4-Hour Group Session", link: GROUP_LINK },
+            { date: "2027-04-29", time: "07:00", type: "thu", title: "Monthly Thursday Session", link: GROUP_LINK },
+
+            // MAY (Seminar month – Relationships; no Thursday, no group)
+            { date: "2027-05-07", time: "09:00", type: "coaching", title: "Group Coaching and Mentoring Session", link: GROUP_LINK },
+            { date: "2027-05-07", time: "11:00", type: "intro", title: "Free Introduction Webinar", link: ZOOM_LINK },
+            { date: "2027-05-14", time: "09:00", type: "coaching", title: "Group Coaching and Mentoring Session", link: GROUP_LINK },
+            { date: "2027-05-14", time: "11:00", type: "intro", title: "Free Introduction Webinar", link: ZOOM_LINK },
+            { date: "2027-05-27", time: "07:00", type: "seminar", title: "Relationships — Day 1 (2-Day Seminar)", link: SEMINAR_LINK },
+            { date: "2027-05-28", time: "07:00", type: "seminar", title: "Relationships — Day 2 (2-Day Seminar)", link: SEMINAR_LINK },
+
+            // JUNE
+            { date: "2027-06-04", time: "09:00", type: "coaching", title: "Group Coaching and Mentoring Session", link: GROUP_LINK },
+            { date: "2027-06-04", time: "11:00", type: "intro", title: "Free Introduction Webinar", link: ZOOM_LINK },
+            { date: "2027-06-11", time: "09:00", type: "coaching", title: "Group Coaching and Mentoring Session", link: GROUP_LINK },
+            { date: "2027-06-11", time: "11:00", type: "intro", title: "Free Introduction Webinar", link: ZOOM_LINK },
+            { date: "2027-06-18", time: "07:00", type: "lowtier", title: "Unlock Your Incredible Self (6-hour event)", link: UNLOCK_LINK },
+            { date: "2027-06-24", time: "07:00", type: "thu", title: "Monthly Thursday Session", link: GROUP_LINK },
+            { date: "2027-06-25", time: "07:00", type: "group", title: "4-Hour Group Session", link: GROUP_LINK },
+
+            // JULY
+            { date: "2027-07-02", time: "09:00", type: "coaching", title: "Group Coaching and Mentoring Session", link: GROUP_LINK },
+            { date: "2027-07-02", time: "11:00", type: "intro", title: "Free Introduction Webinar", link: ZOOM_LINK },
+            { date: "2027-07-09", time: "09:00", type: "coaching", title: "Group Coaching and Mentoring Session", link: GROUP_LINK },
+            { date: "2027-07-09", time: "11:00", type: "intro", title: "Free Introduction Webinar", link: ZOOM_LINK },
+            { date: "2027-07-16", time: "07:00", type: "lowtier", title: "How to Become a World-Class Coach (4-hour session)", link: WCCOACH_LINK },
+            { date: "2027-07-23", time: "07:00", type: "group", title: "4-Hour Group Session", link: GROUP_LINK },
+            { date: "2027-07-29", time: "07:00", type: "thu", title: "Monthly Thursday Session", link: GROUP_LINK },
+
+            // AUGUST (Seminar month – Health; no Thursday, no group)
+            { date: "2027-08-06", time: "09:00", type: "coaching", title: "Group Coaching and Mentoring Session", link: GROUP_LINK },
+            { date: "2027-08-06", time: "11:00", type: "intro", title: "Free Introduction Webinar", link: ZOOM_LINK },
+            { date: "2027-08-13", time: "09:00", type: "coaching", title: "Group Coaching and Mentoring Session", link: GROUP_LINK },
+            { date: "2027-08-13", time: "11:00", type: "intro", title: "Free Introduction Webinar", link: ZOOM_LINK },
+            { date: "2027-08-19", time: "07:00", type: "seminar", title: "Health — Day 1 (2-Day Seminar)", link: SEMINAR_LINK },
+            { date: "2027-08-20", time: "07:00", type: "seminar", title: "Health — Day 2 (2-Day Seminar)", link: SEMINAR_LINK },
+
+            // SEPTEMBER
+            { date: "2027-09-03", time: "09:00", type: "coaching", title: "Group Coaching and Mentoring Session", link: GROUP_LINK },
+            { date: "2027-09-03", time: "11:00", type: "intro", title: "Free Introduction Webinar", link: ZOOM_LINK },
+            { date: "2027-09-10", time: "09:00", type: "coaching", title: "Group Coaching and Mentoring Session", link: GROUP_LINK },
+            { date: "2027-09-10", time: "11:00", type: "intro", title: "Free Introduction Webinar", link: ZOOM_LINK },
+            { date: "2027-09-17", time: "07:00", type: "lowtier", title: "Unlock Your Incredible Self (6-hour event)", link: UNLOCK_LINK },
+            { date: "2027-09-24", time: "07:00", type: "group", title: "4-Hour Group Session", link: GROUP_LINK },
+            { date: "2027-09-30", time: "07:00", type: "thu", title: "Monthly Thursday Session", link: GROUP_LINK },
+
+            // OCTOBER
+            { date: "2027-10-01", time: "09:00", type: "coaching", title: "Group Coaching and Mentoring Session", link: GROUP_LINK },
+            { date: "2027-10-01", time: "11:00", type: "intro", title: "Free Introduction Webinar", link: ZOOM_LINK },
+            { date: "2027-10-08", time: "09:00", type: "coaching", title: "Group Coaching and Mentoring Session", link: GROUP_LINK },
+            { date: "2027-10-08", time: "11:00", type: "intro", title: "Free Introduction Webinar", link: ZOOM_LINK },
+            { date: "2027-10-15", time: "07:00", type: "lowtier", title: "How to Become a World-Class Coach (4-hour session)", link: WCCOACH_LINK },
+            { date: "2027-10-22", time: "07:00", type: "group", title: "4-Hour Group Session", link: GROUP_LINK },
+            { date: "2027-10-28", time: "07:00", type: "thu", title: "Monthly Thursday Session", link: GROUP_LINK },
+
+            // NOVEMBER (Seminar month – Emotional Mastery; no Thursday, no group)
+            { date: "2027-11-05", time: "09:00", type: "coaching", title: "Group Coaching and Mentoring Session", link: GROUP_LINK },
+            { date: "2027-11-05", time: "11:00", type: "intro", title: "Free Introduction Webinar", link: ZOOM_LINK },
+            { date: "2027-11-12", time: "09:00", type: "coaching", title: "Group Coaching and Mentoring Session", link: GROUP_LINK },
+            { date: "2027-11-12", time: "11:00", type: "intro", title: "Free Introduction Webinar", link: ZOOM_LINK },
+            { date: "2027-11-18", time: "07:00", type: "seminar", title: "Emotional Mastery — Day 1 (2-Day Seminar)", link: SEMINAR_LINK },
+            { date: "2027-11-19", time: "07:00", type: "seminar", title: "Emotional Mastery — Day 2 (2-Day Seminar)", link: SEMINAR_LINK },
+
+            // DECEMBER (wind-down: rules relaxed, no seminar/Thursday/group, last two weeks clear)
+            { date: "2027-12-03", time: "09:00", type: "coaching", title: "Group Coaching and Mentoring Session", link: GROUP_LINK },
+            { date: "2027-12-03", time: "11:00", type: "intro", title: "Free Introduction Webinar", link: ZOOM_LINK },
+            { date: "2027-12-10", time: "09:00", type: "coaching", title: "Group Coaching and Mentoring Session", link: GROUP_LINK },
+            { date: "2027-12-10", time: "11:00", type: "intro", title: "Free Introduction Webinar", link: ZOOM_LINK }
         ];
 
-        const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October',
-            'November', 'December'
-        ];
+        const MONTH_NAMES = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 
         function formatTime(dateStr, timeStr, tz) {
             try {
@@ -1188,25 +802,22 @@
             } catch (e) { return timeStr; }
         }
 
-        // ----- Split upcoming vs. past (anything before today is archived) -----
         function todayStr() {
             const n = new Date();
-            return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`;
+            return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`;
         }
         const TODAY = todayStr();
         const upcoming = sessions.filter(s => s.date >= TODAY);
         const past = sessions.filter(s => s.date < TODAY);
 
-        // ----- Helpers -----
         function sortSessions(list) {
-            return [...list].sort((a, b) => a.date !== b.date ?
-                a.date.localeCompare(b.date) : (a.time || '').localeCompare(b.time || ''));
+            return [...list].sort((a,b) => a.date !== b.date ? a.date.localeCompare(b.date) : (a.time||'').localeCompare(b.time||''));
         }
 
         function groupByMonth(list) {
             const map = new Map();
             sortSessions(list).forEach(s => {
-                const key = s.date.slice(0, 7); // YYYY-MM
+                const key = s.date.slice(0,7);
                 if (!map.has(key)) map.set(key, []);
                 map.get(key).push(s);
             });
@@ -1216,25 +827,22 @@
         function computeRange(list) {
             if (!list.length) return '';
             const dates = list.map(s => s.date).sort();
-            const first = dates[0],
-                last = dates[dates.length - 1];
-            const [fy, fm] = first.split('-').map(Number);
-            const [ly, lm] = last.split('-').map(Number);
-            if (fy === ly && fm === lm) return `${MONTH_NAMES[fm - 1]} ${fy}`;
-            if (fy === ly) return `${MONTH_NAMES[fm - 1]} – ${MONTH_NAMES[lm - 1]} ${fy}`;
-            return `${MONTH_NAMES[fm - 1]} ${fy} – ${MONTH_NAMES[lm - 1]} ${ly}`;
+            const first = dates[0], last = dates[dates.length-1];
+            const [fy,fm] = first.split('-').map(Number);
+            const [ly,lm] = last.split('-').map(Number);
+            if (fy === ly && fm === lm) return `${MONTH_NAMES[fm-1]} ${fy}`;
+            if (fy === ly) return `${MONTH_NAMES[fm-1]} – ${MONTH_NAMES[lm-1]} ${fy}`;
+            return `${MONTH_NAMES[fm-1]} ${fy} – ${MONTH_NAMES[lm-1]} ${ly}`;
         }
 
-        // Build month-block HTML (used by both upcoming and archive lists)
         function buildMonthBlocksHtml(list, tz, withActions) {
             let html = '';
             for (const [key, ms] of groupByMonth(list)) {
                 const [year, monthNum] = key.split('-');
-                const monthName = MONTH_NAMES[parseInt(monthNum) - 1];
+                const monthName = MONTH_NAMES[parseInt(monthNum)-1];
                 const hasSeminar = ms.some(s => s.type === 'seminar');
                 const badge = hasSeminar ?
-                    `<span class="seminar-badge"><i class="fas fa-star" style="font-size:0.6rem"></i> 2-Day Seminar Month</span>` :
-                    '';
+                    `<span class="seminar-badge"><i class="fas fa-star" style="font-size:0.6rem"></i> 2-Day Seminar Month</span>` : '';
 
                 html += `<div class="month-block">
                 <div class="month-header">
@@ -1256,16 +864,12 @@
                     const badgeInfo = getBadgeInfo(s.type);
 
                     let badgeHtml = '';
-                    if (badgeInfo) {
-                        badgeHtml =
-                            `<span class="event-badge ${badgeInfo.cls}"><i class="fas ${badgeInfo.icon}"></i> ${badgeInfo.label}</span>`;
-                    }
+                    if (badgeInfo) badgeHtml = `<span class="event-badge ${badgeInfo.cls}"><i class="fas ${badgeInfo.icon}"></i> ${badgeInfo.label}</span>`;
 
                     const btn = (withActions && s.link) ?
                         `<a href="${s.link}" target="_blank" class="sc-btn">
                              <i class="fas ${meta.icon||'fa-arrow-right'}"></i> ${meta.btn||'Open'}
-                           </a>` :
-                        '';
+                           </a>` : '';
 
                     html += `<li class="session-card ${s.type}">
                     <div class="sc-date">
@@ -1289,25 +893,20 @@
             return html;
         }
 
-        // ===== MAIN CALENDAR (upcoming only) =====
         function renderCalendar(tz) {
             const root = document.getElementById('calendarRoot');
             if (!upcoming.length) {
-                root.innerHTML =
-                    '<p style="color: var(--muted); text-align:center; padding: 40px 0;">No upcoming sessions scheduled at this time. Check the archive for past meetings.</p>';
+                root.innerHTML = '<p style="color: var(--muted); text-align:center; padding: 40px 0;">No upcoming sessions scheduled at this time. Check the archive for past meetings.</p>';
                 return;
             }
             root.innerHTML = buildMonthBlocksHtml(upcoming, tz, true);
         }
 
-        // ===== VISUAL GRID CALENDAR (upcoming months only) =====
         function renderVisualCalendar(tz) {
             const root = document.getElementById('visualCalRoot');
             if (!root) return;
-
             if (!upcoming.length) {
-                root.innerHTML =
-                    '<p style="color: var(--muted); padding: 20px 0;">No upcoming sessions to display.</p>';
+                root.innerHTML = '<p style="color: var(--muted); padding: 20px 0;">No upcoming sessions to display.</p>';
                 return;
             }
 
@@ -1317,16 +916,16 @@
                 byDate[s.date].push(s);
             });
 
-            const monthKeys = [...new Set(upcoming.map(s => s.date.slice(0, 7)))].sort();
-            const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            const monthKeys = [...new Set(upcoming.map(s => s.date.slice(0,7)))].sort();
+            const DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 
             let html = '';
             monthKeys.forEach(key => {
-                const y = parseInt(key.slice(0, 4), 10);
-                const m = parseInt(key.slice(5, 7), 10) - 1; // 0-based
+                const y = parseInt(key.slice(0,4),10);
+                const m = parseInt(key.slice(5,7),10) - 1;
                 const monthName = MONTH_NAMES[m];
                 const firstDay = new Date(y, m, 1).getDay();
-                const daysInMonth = new Date(y, m + 1, 0).getDate();
+                const daysInMonth = new Date(y, m+1, 0).getDate();
 
                 html += `<div class="vc-month">
                 <div class="vc-month-name">${monthName} <span>${y}</span></div>
@@ -1335,13 +934,10 @@
                 </div>
                 <div class="vc-days">`;
 
-                for (let i = 0; i < firstDay; i++) {
-                    html += `<div class="vc-day vc-blank"></div>`;
-                }
+                for (let i = 0; i < firstDay; i++) html += `<div class="vc-day vc-blank"></div>`;
 
                 for (let day = 1; day <= daysInMonth; day++) {
-                    const dateStr =
-                        `${y}-${String(m+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+                    const dateStr = `${y}-${String(m+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
                     const daySessions = byDate[dateStr] || [];
                     const hasSessions = daySessions.length > 0;
                     const hasSeminar = daySessions.some(s => s.type === 'seminar');
@@ -1351,10 +947,7 @@
                         const meta = TYPE_META[s.type] || {};
                         const badgeInfo = getBadgeInfo(s.type);
                         let badgeLabel = '';
-                        if (badgeInfo) {
-                            badgeLabel =
-                                `<span class="vc-tip-badge ${badgeInfo.cls}">${badgeInfo.label}</span>`;
-                        }
+                        if (badgeInfo) badgeLabel = `<span class="vc-tip-badge ${badgeInfo.cls}">${badgeInfo.label}</span>`;
                         return `${timeLocal} · ${meta.label||s.type} ${badgeLabel}`;
                     }).join('<br>');
 
@@ -1383,7 +976,6 @@
             root.innerHTML = html;
         }
 
-        // ===== ARCHIVE (everything before today) =====
         function renderArchive(tz) {
             const root = document.getElementById('archiveRoot');
             if (!root) return;
@@ -1394,7 +986,6 @@
             root.innerHTML = buildMonthBlocksHtml(past, tz, false);
         }
 
-        // ===== HEADER + STATS =====
         function updateHeader() {
             const range = computeRange(upcoming);
             document.getElementById('headerSub').textContent = range || 'No upcoming sessions scheduled';
@@ -1402,20 +993,15 @@
 
         function updateStats() {
             document.getElementById('statTotal').textContent = upcoming.length;
-            document.getElementById('statFree').textContent =
-                upcoming.filter(s => s.type === 'intro').length;
-            const months = new Set(upcoming.map(s => s.date.slice(0, 7)));
+            document.getElementById('statFree').textContent = upcoming.filter(s => s.type === 'intro').length;
+            const months = new Set(upcoming.map(s => s.date.slice(0,7)));
             document.getElementById('statMonths').textContent = months.size;
         }
 
-        // ===== ARCHIVE TOGGLE =====
         function updateArchiveToggleText() {
             const el = document.getElementById('archiveToggle');
             const sec = document.getElementById('archiveSection');
-            if (!past.length) {
-                el.style.display = 'none';
-                return;
-            }
+            if (!past.length) { el.style.display = 'none'; return; }
             el.style.display = '';
             const open = sec.style.display === 'block';
             el.innerHTML = open ?
@@ -1430,7 +1016,6 @@
             updateArchiveToggleText();
         });
 
-        // ===== TIMEZONE =====
         const tzSelect = document.getElementById('timezone');
 
         function renderAll() {
@@ -1451,19 +1036,12 @@
             let matched = opts.find(o => o.value === userTz);
             if (!matched) {
                 const map = {
-                    Sydney: 'Australia/Sydney',
-                    Melbourne: 'Australia/Sydney',
-                    Brisbane: 'Australia/Brisbane',
-                    Perth: 'Australia/Perth',
-                    New_York: 'America/New_York',
-                    Chicago: 'America/Chicago',
-                    Denver: 'America/Denver',
-                    Los_Angeles: 'America/Los_Angeles',
-                    Kolkata: 'Asia/Kolkata',
-                    Auckland: 'Pacific/Auckland',
-                    London: 'Europe/London'
+                    Sydney:'Australia/Sydney', Melbourne:'Australia/Sydney', Brisbane:'Australia/Brisbane',
+                    Perth:'Australia/Perth', New_York:'America/New_York', Chicago:'America/Chicago',
+                    Denver:'America/Denver', Los_Angeles:'America/Los_Angeles', Kolkata:'Asia/Kolkata',
+                    Auckland:'Pacific/Auckland', London:'Europe/London'
                 };
-                for (const [k, v] of Object.entries(map)) {
+                for (const [k,v] of Object.entries(map)) {
                     if (userTz.includes(k)) { matched = opts.find(o => o.value === v); break; }
                 }
             }
