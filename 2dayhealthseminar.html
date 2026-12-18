@@ -1,1 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
+<title>2-Day Ultimate Health Transformation Seminar | AccessWorld Seminars</title>
+
+<meta name="description" content="A two-day interactive health, mindset and emotional wellbeing seminar with Joshua Roy.">
+
+<style>
+:root {
+    --bg: #050a1a;
+    --navy: #0f1a3d;
+    --blue: #1a2b5e;
+    --gold: #d4af37;
+    --text: #e0e0e0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.7 Arial, sans-serif;
+}
+
+h1, h2, h3 {
+    color: #fff;
+    line-height: 1.25;
+}
+
+a {
+    color: var(--gold);
+}
+
+.container {
+    max-width: 1160px;
+    margin: auto;
+    padding: 0 24px;
+}
+
+/* HEADER */
+
+header {
+    background: #080e25;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    border-bottom: 1px solid #665722;
+    padding: 14px 0;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.brand {
+    font-weight: 800;
+    color: var(--gold);
+    letter-spacing: 1px;
+}
+
+.sub {
+    font-size: 12px;
+    color: #c0c0c0;
+}
+
+.pill {
+    border: 1px solid #665722;
+    border-radius: 30px;
+    padding: 5px 14px;
+    font-size: 12px;
+}
+
+/* HERO */
+
+.hero {
+    padding: 90px 0;
+    background: radial-gradient(
+        ellipse at top,
+        #283d79 0%,
+        #101c43 45%,
+        #050a1a 100%
+    );
+    text-align: center;
+}
+
+.badge {
+    display: inline-block;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    border-radius: 40px;
+    padding: 6px 17px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 5vw, 54px);
+    max-width: 960px;
+    margin: 25px auto;
+}
+
+.lead {
+    font-size: 20px;
+    max-width: 800px;
+    margin: 20px auto;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 28px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-weight: 700;
+    border: 2px solid var(--gold);
+    color: var(--gold);
+}
+
+.primary {
+    background: linear-gradient(135deg, #e0be51, #b8941f);
+    color: #0f1a3d;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    transition: 0.3s;
+}
+
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 45px;
+    flex-wrap: wrap;
+    margin-top: 55px;
+}
+
+.stats strong {
+    display: block;
+    color: var(--gold);
+    font-size: 30px;
+}
+
+.stats span {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* SECTIONS */
+
+section {
+    padding: 75px 0;
+}
+
+.title {
+    background: #192953;
+    border-left: 5px solid var(--gold);
+    padding: 18px 24px;
+    border-radius: 0 10px 10px 0;
+    margin-bottom: 35px;
+}
+
+.title h2 {
+    margin: 0;
+    font-size: clamp(24px, 3vw, 32px);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 280px), 1fr)
+    );
+    gap: 24px;
+}
+
+.card {
+    background: #15234b;
+    border: 1px solid #33416b;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.card h3 {
+    background: #233563;
+    margin: 0;
+    padding: 19px 22px;
+    font-size: 20px;
+}
+
+.card .body {
+    padding: 22px;
+}
+
+.card li {
+    margin: 8px 0;
+}
+
+.card ul,
+.card ol {
+    padding-left: 22px;
+}
+
+.gold {
+    color: var(--gold);
+}
+
+.intro {
+    font-size: 18px;
+    max-width: 900px;
+    margin: 0 0 30px;
+}
+
+.highlight {
+    padding: 25px;
+    border-left: 5px solid var(--gold);
+    background: #1c2c55;
+    border-radius: 8px;
+    margin: 28px 0;
+}
+
+.track {
+    margin-bottom: 35px;
+}
+
+.track > h3 {
+    font-size: 25px;
+    color: var(--gold);
+}
+
+.track .grid {
+    margin-top: 20px;
+}
+
+.strip {
+    background: linear-gradient(135deg, #15234b, #26396b);
+}
+
+.schedule li {
+    padding: 6px 0;
+}
+
+/* FAQ */
+
+.faq details {
+    background: #15234b;
+    border: 1px solid #33416b;
+    border-radius: 9px;
+    margin-bottom: 12px;
+    padding: 18px 22px;
+}
+
+.faq summary {
+    cursor: pointer;
+    color: #fff;
+    font-weight: 700;
+}
+
+/* FINAL CTA */
+
+.cta {
+    text-align: center;
+    background: linear-gradient(135deg, #0f1a3d, #26396b);
+}
+
+.cta h2 {
+    font-size: clamp(28px, 4vw, 42px);
+}
+
+.note {
+    font-size: 13px;
+    color: #c6cad7;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 40px 20px;
+    border-top: 1px solid #665722;
+    font-size: 13px;
+    color: #b9c0d1;
+}
+
+.anchors {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+section[id] {
+    scroll-margin-top: 95px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    section {
+        padding: 50px 0;
+    }
+
+    .hero {
+        padding: 65px 0;
+    }
+
+    .stats {
+        gap: 22px;
+    }
+
+    .buttons .btn {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+    <div class="container header">
+        <div>
+            <div class="brand">ACCESSWORLD SEMINARS</div>
+            <div class="sub">Transformative Coaching &amp; Training</div>
+        </div>
+
+        <div class="pill">
+            19–20 August 2027 · 7:00 am AEST
+        </div>
+    </div>
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero">
+    <div class="container">
+
+        <span class="badge">
+            Thursday 19 &amp; Friday 20 August 2027 · 7:00 am AEST Both Days
+        </span>
+
+        <h1>
+            Transform Your Health, Energy &amp;
+            Emotional Wellbeing in 2 Days
+        </h1>
+
+        <p class="lead">
+            A practical, immersive seminar combining health education,
+            healthier habits, mindset techniques and guided emotional
+            wellbeing exercises.
+        </p>
+
+        <p>
+            Join <strong class="gold">Joshua Roy</strong> and explore how
+            the choices you make, the habits you build and the way you
+            respond to challenges can support a healthier, more fulfilling life.
+        </p>
+
+        <div class="buttons">
+
+            <a class="btn primary"
+               href="https://accessworldseminars-ship-it.github.io/results/purchase2day"
+               target="_blank"
+               rel="noopener noreferrer">
+                Secure Your VIP Place
+            </a>
+
+            <a class="btn" href="#program">
+                Explore the Program
+            </a>
+
+        </div>
+
+        <div class="stats">
+
+            <div>
+                <strong>2</strong>
+                <span>Interactive Days</span>
+            </div>
+
+            <div>
+                <strong>3</strong>
+                <span>Core Learning Areas</span>
+            </div>
+
+            <div>
+                <strong>1</strong>
+                <span>Personal Action Plan</span>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- WHO THIS IS FOR -->
+
+<section id="audience">
+<div class="container">
+
+    <div class="title">
+        <h2>Who This Seminar Is For</h2>
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>⚕ Health Optimisers</h3>
+            <div class="body">
+                People looking to improve everyday health habits,
+                mobility, vitality and quality of life.
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>💪 Change Seekers</h3>
+            <div class="body">
+                People ready to make sustainable lifestyle changes
+                and build the motivation to follow through.
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>⚡ Energy Maximizers</h3>
+            <div class="body">
+                People who want more consistent energy and better
+                routines throughout the day.
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>💛 Emotional Wellbeing Seekers</h3>
+            <div class="body">
+                People wanting tools to respond to difficult emotions,
+                past experiences and stress.
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>🕊 People Living With Pain</h3>
+            <div class="body">
+                People interested in complementary mind-body coping
+                strategies alongside appropriate healthcare.
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>🌱 Curious Learners</h3>
+            <div class="body">
+                Anyone who enjoys learning practical techniques
+                in a supportive, interactive community.
+            </div>
+        </div>
+
+    </div>
+</div>
+</section>
+
+
+<!-- THREE PROGRAM PILLARS -->
+
+<section id="program" class="strip">
+<div class="container">
+
+    <div class="title">
+        <h2>The Three Pillars of Your 2-Day Journey</h2>
+    </div>
+
+    <p class="intro">
+        Each pillar combines practical learning with exercises
+        you can adapt to your own circumstances.
+    </p>
+
+
+    <!-- PILLAR ONE -->
+
+    <div class="track">
+
+        <h3>01 · Ultimate Health: Health Mind Repatterning</h3>
+
+        <p>
+            Explore food choices, daily routines and the thinking
+            patterns that influence health behaviour.
+        </p>
+
+        <div class="grid">
+
+            <div class="card">
+                <h3>What You'll Learn</h3>
+
+                <div class="body">
+                    <ol>
+                        <li>
+                            How the body maintains and repairs itself,
+                            and the role of evidence-based healthcare.
+                        </li>
+
+                        <li>
+                            How to choose nutritious foods to support wellbeing.
+                        </li>
+
+                        <li>
+                            How dietary patterns can affect long-term health.
+                        </li>
+
+                        <li>
+                            How to improve food selection and commit
+                            to sustainable habits.
+                        </li>
+
+                        <li>
+                            How nutrition, emotions and daily functioning interact.
+                        </li>
+
+                        <li>
+                            How the NLP "swish pattern" can be used
+                            as a personal habit-reflection exercise.
+                        </li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>What You'll Take Away</h3>
+
+                <div class="body">
+                    <ul>
+                        <li>A clearer understanding of supportive food choices.</li>
+                        <li>Strategies for reducing less helpful eating habits.</li>
+                        <li>A step-by-step plan for positive health routines.</li>
+                        <li>Mindset practices including affirmations and gratitude.</li>
+                        <li>
+                            Greater awareness of your choices and the
+                            factors influencing your health.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- PILLAR TWO -->
+
+    <div class="track">
+
+        <h3>02 · Understanding Physical &amp; Emotional Pain</h3>
+
+        <p>
+            Learn about the experience of pain and explore guided
+            techniques for coping with discomfort and emotional distress.
+            Pain can have many causes and should not automatically
+            be attributed to repressed emotions.
+        </p>
+
+        <div class="grid">
+
+            <div class="card">
+                <h3>What You'll Learn</h3>
+
+                <div class="body">
+                    <ol>
+                        <li>Why pain can occur and sometimes persist.</li>
+
+                        <li>
+                            How attention and imagination may influence
+                            the experience of pain.
+                        </li>
+
+                        <li>
+                            Introduction to mind-body and guided imagery approaches.
+                        </li>
+
+                        <li>
+                            Tools that may support coping, comfort and self-regulation.
+                        </li>
+
+                        <li>
+                            How to practise safely and recognise when
+                            professional care is needed.
+                        </li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>What You'll Take Away</h3>
+
+                <div class="body">
+                    <ul>
+                        <li>
+                            A better understanding of pain and the
+                            mind-body connection.
+                        </li>
+
+                        <li>Simple techniques to practise for self-regulation.</li>
+
+                        <li>
+                            A step-by-step approach to choosing appropriate
+                            coping strategies.
+                        </li>
+
+                        <li>
+                            Ways to use imagery and self-talk constructively.
+                        </li>
+
+                        <li>
+                            Clear boundaries for using these techniques
+                            with yourself or others.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- PILLAR THREE -->
+
+    <div class="track">
+
+        <h3>03 · Emotional Clearing &amp; Resilience</h3>
+
+        <p>
+            Explore ways of relating differently to difficult memories,
+            loss, rejection and life challenges, at your own pace.
+        </p>
+
+        <div class="grid">
+
+            <div class="card">
+                <h3>What You'll Learn</h3>
+
+                <div class="body">
+                    <ol>
+                        <li>
+                            How to recognise patterns of emotional resistance.
+                        </li>
+
+                        <li>
+                            Four guided emotional reflection and change exercises.
+                        </li>
+
+                        <li>
+                            How perspective can influence responses to past events.
+                        </li>
+
+                        <li>
+                            Basic concepts of trauma and stress responses.
+                        </li>
+
+                        <li>
+                            How to support emotional wellbeing with
+                            appropriate resources.
+                        </li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>What You'll Take Away</h3>
+
+                <div class="body">
+                    <ul>
+                        <li>
+                            Tools for responding to difficult memories
+                            with greater flexibility.
+                        </li>
+
+                        <li>
+                            Ways to acknowledge experiences without minimising them.
+                        </li>
+
+                        <li>
+                            A repeatable reflection and self-care process.
+                        </li>
+
+                        <li>
+                            Strategies for redirecting energy towards meaningful goals.
+                        </li>
+
+                        <li>
+                            Greater awareness of moods, behaviours and triggers.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+</section>
+
+
+<!-- TWO DAY SCHEDULE -->
+
+<section id="schedule">
+<div class="container">
+
+    <div class="title">
+        <h2>What You'll Experience Over 2 Days</h2>
+    </div>
+
+    <div class="grid schedule">
+
+        <div class="card">
+
+            <h3>☀ Day 1 · Thursday 19 August 2027</h3>
+
+            <div class="body">
+
+                <p class="gold">
+                    <strong>7:00 am AEST Start</strong>
+                </p>
+
+                <h4>Health &amp; Habit Foundations</h4>
+
+                <ul>
+                    <li>Welcome, intentions and personal goals</li>
+                    <li>Understanding health and everyday wellbeing</li>
+                    <li>Food choices and sustainable nutrition habits</li>
+                    <li>Motivation and the psychology of change</li>
+                    <li>Guided mindset and swish-pattern exercise</li>
+                    <li>Discussion, reflection and action planning</li>
+                </ul>
+
+            </div>
+        </div>
+
+
+        <div class="card">
+
+            <h3>✦ Day 2 · Friday 20 August 2027</h3>
+
+            <div class="body">
+
+                <p class="gold">
+                    <strong>7:00 am AEST Start</strong>
+                </p>
+
+                <h4>Pain, Emotions &amp; Integration</h4>
+
+                <ul>
+                    <li>Understanding pain and stress responses</li>
+                    <li>Mind-body coping and imagery exercises</li>
+                    <li>Emotional clearing and perspective activities</li>
+                    <li>Personal boundaries and safe participation</li>
+                    <li>Building resilience and supportive routines</li>
+                    <li>Finalising your personal wellbeing action plan</li>
+                </ul>
+
+            </div>
+        </div>
+
+    </div>
+
+    <p class="note">
+        Both days commence at 7:00 am AEST (Queensland time).
+        Finishing times and specific exercises will be confirmed
+        by the organiser.
+    </p>
+
+</div>
+</section>
+
+
+<!-- WHAT MAKES THIS DIFFERENT -->
+
+<section id="approach" class="strip">
+<div class="container">
+
+    <div class="title">
+        <h2>What Makes This Different</h2>
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>Interactive, Not Just Informational</h3>
+            <div class="body">
+                Practical exercises, guided reflection and opportunities
+                to ask questions.
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Whole-Person Perspective</h3>
+            <div class="body">
+                Connect health habits, mindset and emotional wellbeing
+                without treating any one factor as the sole cause of illness.
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Supportive Environment</h3>
+            <div class="body">
+                Participate at your own pace. You can opt out of
+                exercises or sharing personal experiences.
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Take-Home Strategies</h3>
+            <div class="body">
+                Leave with practical routines and a personal action
+                plan rather than inspiration alone.
+            </div>
+        </div>
+
+    </div>
+</div>
+</section>
+
+
+<!-- INSTRUCTOR -->
+
+<section id="instructor">
+<div class="container">
+
+    <div class="title">
+        <h2>Meet Your Seminar Leader · Joshua Roy</h2>
+    </div>
+
+    <div class="highlight">
+
+        <p>
+            Joshua Roy is a seminar leader and life coach whose
+            work focuses on mindset, personal development and
+            guided change processes.
+        </p>
+
+        <p>
+            The seminar brings together his coaching approach with
+            accessible discussions of health behaviour, emotional
+            wellbeing and practical reflection.
+        </p>
+
+    </div>
+</div>
+</section>
+
+
+<!-- FAQ -->
+
+<section class="faq" id="faq">
+<div class="container">
+
+    <div class="title">
+        <h2>Frequently Asked Questions</h2>
+    </div>
+
+    <details open>
+        <summary>Do I need prior experience?</summary>
+        <p>
+            No. Activities are introduced step by step and
+            participation is voluntary.
+        </p>
+    </details>
+
+    <details>
+        <summary>Is this medical treatment or trauma therapy?</summary>
+        <p>
+            No. This is an educational and personal-development
+            seminar, not a substitute for diagnosis, treatment,
+            counselling or evidence-based trauma care.
+        </p>
+    </details>
+
+    <details>
+        <summary>Can I attend if I have a health condition or chronic pain?</summary>
+        <p>
+            You may find the educational material useful, but consult
+            your treating clinician about exercises or dietary changes
+            relevant to your condition. Do not stop prescribed
+            treatment or medication because of seminar content.
+        </p>
+    </details>
+
+    <details>
+        <summary>Will the exercises eliminate pain or traumatic memories?</summary>
+        <p>
+            No particular outcome is guaranteed. Experiences vary,
+            and the exercises should not be represented as cures
+            for pain, trauma, anxiety or depression.
+        </p>
+    </details>
+
+    <details>
+        <summary>Will there be a workbook?</summary>
+        <p>
+            Materials and other inclusions will be confirmed
+            when registration details are published.
+        </p>
+    </details>
+
+</div>
+</section>
+
+
+<!-- VIP REGISTRATION -->
+
+<section id="registration" class="cta">
+<div class="container">
+
+    <span class="badge">
+        Take Your Next Step
+    </span>
+
+    <h2>
+        Build a Healthier Future,
+        One Choice at a Time
+    </h2>
+
+    <p class="lead">
+        Two days to learn, reflect, practise and create
+        a practical plan for your health and wellbeing.
+    </p>
+
+    <div class="highlight"
+         style="max-width:720px;margin:30px auto;text-align:left;">
+
+        <strong class="gold">
+            Thursday 19 &amp; Friday 20 August 2027
+        </strong>
+
+        <p>
+            <strong>Start Time:</strong> 7:00 am AEST on both days
+            (Queensland time).
+        </p>
+
+        <p>
+            VIP registration uses the existing payment link.
+        </p>
+
+        <p>
+            Pricing, finishing times and delivery platform
+            are not specified here.
+        </p>
+
+    </div>
+
+    <div class="buttons">
+
+        <a class="btn primary"
+           href="https://accessworldseminars-ship-it.github.io/results/purchase2day"
+           target="_blank"
+           rel="noopener noreferrer">
+            VIP Registration &amp; Payment
+        </a>
+
+        <a class="btn" href="#faq">
+            Read the FAQs
+        </a>
+
+    </div>
+
+    <p class="note">
+        Educational content only. Individual outcomes vary.
+        Seek qualified medical or mental health advice for
+        symptoms, persistent pain or trauma-related concerns.
+    </p>
+
+</div>
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="brand">
+        ACCESSWORLD SEMINARS
+    </div>
+
+    <p>
+        Transformative Coaching &amp; Training Programs
+    </p>
+
+    <nav class="anchors">
+
+        <a href="#audience">Who It's For</a>
+
+        <a href="#program">Program</a>
+
+        <a href="#schedule">Schedule</a>
+
+        <a href="#instructor">Instructor</a>
+
+        <a href="#faq">FAQ</a>
+
+        <a href="#registration">VIP Registration</a>
+
+    </nav>
+
+    <p>
+        © 2027 AccessWorld Seminars. All rights reserved.
+    </p>
+
+</footer>
+
+</body>
+</html>
