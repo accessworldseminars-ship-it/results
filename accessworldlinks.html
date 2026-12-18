@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AccessWorld Seminars | Website Directory</title>
+
+<style>
+:root {
+    --bg: #050a1a;
+    --navy: #0f1a3d;
+    --blue: #1a2b5e;
+    --gold: #d4af37;
+    --text: #e0e0e0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+header {
+    background: linear-gradient(135deg, #0f1a3d, #26396b);
+    padding: 45px 20px;
+    text-align: center;
+    border-bottom: 2px solid var(--gold);
+}
+
+header h1 {
+    color: white;
+    font-size: clamp(28px, 5vw, 44px);
+    margin: 10px 0;
+}
+
+header p {
+    color: #c0c0c0;
+}
+
+.brand {
+    color: var(--gold);
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+.controls {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+input, select {
+    background: #15234b;
+    color: white;
+    border: 1px solid #40527d;
+    border-radius: 8px;
+    padding: 14px;
+    font-size: 16px;
+}
+
+input {
+    flex: 2;
+    min-width: 220px;
+}
+
+select {
+    flex: 1;
+    min-width: 180px;
+}
+
+.stats {
+    color: var(--gold);
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 300px), 1fr)
+    );
+    gap: 18px;
+}
+
+.card {
+    background: #15234b;
+    border: 1px solid #354775;
+    border-radius: 10px;
+    padding: 20px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: var(--gold);
+}
+
+.category {
+    color: var(--gold);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: bold;
+}
+
+.card h3 {
+    color: white;
+    font-size: 18px;
+    margin: 10px 0;
+    overflow-wrap: anywhere;
+}
+
+.url {
+    color: #aebbd4;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+    margin-bottom: 18px;
+}
+
+.buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    padding: 9px 15px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+}
+
+.btn-primary {
+    background: var(--gold);
+    color: #0f1a3d;
+}
+
+.btn-secondary {
+    background: #2d3b6b;
+    color: white;
+    border: 1px solid #6374a0;
+}
+
+footer {
+    text-align: center;
+    padding: 35px 20px;
+    border-top: 1px solid #354775;
+    color: #aebbd4;
+    margin-top: 40px;
+}
+
+footer a {
+    color: var(--gold);
+}
+
+@media(max-width: 600px) {
+    .controls {
+        flex-direction: column;
+    }
+
+    input, select {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">ACCESSWORLD SEMINARS</div>
+    <h1>Website Directory</h1>
+    <p>All Your Website Pages in One Place</p>
+
+    <a class="btn btn-primary"
+       href="https://accessworldseminars-ship-it.github.io/results"
+       target="_blank"
+       rel="noopener noreferrer">
+       Visit Main Website
+    </a>
+</header>
+
+<main class="container">
+
+    <div class="controls">
+
+        <input
+            type="search"
+            id="search"
+            placeholder="Search pages, e.g. health, quiz, coaching..."
+            aria-label="Search pages"
+        >
+
+        <select id="category" aria-label="Filter by category">
+            <option value="all">All Categories</option>
+            <option value="Seminars & Events">Seminars & Events</option>
+            <option value="Quizzes & Assessments">Quizzes & Assessments</option>
+            <option value="Payments & Offers">Payments & Offers</option>
+            <option value="Coaching & Training">Coaching & Training</option>
+            <option value="Main Website">Main Website</option>
+            <option value="Faith & Inspiration">Faith & Inspiration</option>
+            <option value="Other Pages">Other Pages</option>
+            <option value="Assets & Files">Assets & Files</option>
+        </select>
+
+    </div>
+
+    <div class="stats" id="count"></div>
+
+    <div class="grid" id="grid"></div>
+
+</main>
+
+<footer>
+    <strong>ACCESSWORLD SEMINARS</strong>
+    <p>Personal Website Management Directory</p>
+    <p>
+        <a href="https://accessworldseminars-ship-it.github.io/results">
+            Main Website
+        </a>
+    </p>
+</footer>
+
+
+<script>
+
+// Base URL for all pages
+const BASE = "https://accessworldseminars-ship-it.github.io/results/";
+
+// All HTML filenames from your GitHub repository
+const filenames = [
+"2dayNSRseminar",
+"2dayemotionalmastery",
+"2dayeventemotionalmastery",
+"2dayhealthseminar",
+"2daylifeskillsprogram",
+"2dayprogramsall",
+"2dayrelationships",
+"2daysrelationships",
+"AiBrain",
+"AiBrainNow",
+"BecomeACoach",
+"Bio",
+"Form1Health",
+"ICS",
+"Lessons",
+"Members",
+"Stories",
+"SuccessScore",
+"Testimonies",
+"Testimony",
+"attend",
+"certification",
+"certifications",
+"choose",
+"coach",
+"coach1",
+"commit",
+"communicatewithinfluencechallenge",
+"communication",
+"contactform",
+"contactus",
+"dailyemail",
+"dailyemaildeepseek",
+"dailymessage",
+"easterweek",
+"empowermentgroup",
+"free",
+"freess",
+"gold",
+"happiness",
+"healtheinnerchild",
+"healthquiz",
+"healthquiz2",
+"healthstorydatabase",
+"imageselect",
+"imageselect1",
+"index",
+"jakeresume",
+"ldsperspective",
+"lettinggo",
+"manifestlovequiz",
+"newpage",
+"nlp",
+"nlpfree",
+"nsr",
+"offers",
+"offers2",
+"onboarding",
+"paymentemotionalmastery2day",
+"program1",
+"programoffers",
+"prompt",
+"purchase12months",
+"purchase12monthsgold",
+"purchase2day",
+"purchase2dayrelationshipprogram",
+"purchasegold",
+"purchasemembership",
+"purchaseunlock",
+"purchasewccoach",
+"purchaseworldclasscoachingtraining",
+"question",
+"quizselect",
+"quizselect1",
+"quizselect10",
+"quizselect11",
+"quizselect12",
+"quizselect13",
+"quizselect14",
+"quizselect15",
+"quizselect16",
+"quizselect17",
+"quizselect18",
+"quizselect19",
+"quizselect2",
+"quizselect20",
+"quizselect21",
+"quizselect22",
+"quizselect23",
+"quizselect3",
+"quizselect4",
+"quizselect5",
+"quizselect6",
+"quizselect7",
+"quizselect8",
+"quizselect9",
+"quizselectMemoryquiz",
+"quizselectMoneyquiz",
+"quizselectqps",
+"quiztest",
+"quizunlock",
+"readytomeetgod",
+"relatinshipquiz",
+"s",
+"schedule2026",
+"shedule",
+"singlemumquiz",
+"stopselfsabotage",
+"stopselfsabotagechallenge",
+"strategysession",
+"test",
+"testicle",
+"unlock",
+"unlocksignup",
+"webinars",
+"welcome",
+"worldclasscoach",
+"zDoctrine",
+"zFall",
+"zHopeAndHealing",
+"zHopeAndHealing1",
+"zT2RD3a",
+"zTimeToRiseDay1",
+"zTimeToRiseDay2",
+"zTimeToRiseDay3",
+"zTimneToRiseDay3",
+"zchildofgod",
+"zoomlink",
+"zunlock"
+];
+
+// Additional repository files
+const assets = [
+"JoshuaRoy.png",
+"worldjjpgsf.png",
+"w3tc-sprite-admin-bar.png",
+"images.txt"
+];
+
+// Assign categories automatically
+function getCategory(name) {
+
+    const n = name.toLowerCase();
+
+    if (
+        n.startsWith("2day") ||
+        n.includes("seminar") ||
+        n.includes("webinar") ||
+        n.includes("program") ||
+        ["s", "schedule2026", "shedule", "attend", "zoomlink"].includes(n)
+    ) {
+        return "Seminars & Events";
+    }
+
+    if (
+        n.includes("quiz") ||
+        [
+            "question",
+            "successscore",
+            "ics",
+            "imageselect",
+            "imageselect1",
+            "form1health"
+        ].includes(n)
+    ) {
+        return "Quizzes & Assessments";
+    }
+
+    if (
+        n.startsWith("purchase") ||
+        n.startsWith("payment") ||
+        [
+            "offers",
+            "offers2",
+            "gold",
+            "free",
+            "freess",
+            "unlock",
+            "unlocksignup",
+            "onboarding",
+            "commit"
+        ].includes(n)
+    ) {
+        return "Payments & Offers";
+    }
+
+    if (
+        n.includes("coach") ||
+        n.includes("certif") ||
+        [
+            "nlp",
+            "nlpfree",
+            "lessons",
+            "members",
+            "strategysession"
+        ].includes(n)
+    ) {
+        return "Coaching & Training";
+    }
+
+    if (
+        n.startsWith("z") ||
+        [
+            "readytomeetgod",
+            "ldsperspective",
+            "easterweek"
+        ].includes(n)
+    ) {
+        return "Faith & Inspiration";
+    }
+
+    if (
+        [
+            "contactform",
+            "contactus",
+            "bio",
+            "index",
+            "welcome",
+            "testimonies",
+            "testimony",
+            "stories",
+            "jakeresume"
+        ].includes(n)
+    ) {
+        return "Main Website";
+    }
+
+    return "Other Pages";
+}
+
+// Create page directory
+const pages = filenames.map(name => ({
+    name: name + ".html",
+    url: BASE + name,
+    category: getCategory(name)
+}));
+
+// Add images and text files
+assets.forEach(name => {
+    pages.push({
+        name: name,
+        url: BASE + name,
+        category: "Assets & Files"
+    });
+});
+
+// Sort alphabetically
+pages.sort((a, b) => a.name.localeCompare(b.name));
+
+// Page elements
+const grid = document.getElementById("grid");
+const search = document.getElementById("search");
+const category = document.getElementById("category");
+const count = document.getElementById("count");
+
+// Display pages
+function renderPages() {
+
+    const query = search.value.toLowerCase().trim();
+    const selectedCategory = category.value;
+
+    const filtered = pages.filter(page => {
+
+        const matchesSearch =
+            page.name.toLowerCase().includes(query) ||
+            page.category.toLowerCase().includes(query) ||
+            page.url.toLowerCase().includes(query);
+
+        const matchesCategory =
+            selectedCategory === "all" ||
+            page.category === selectedCategory;
+
+        return matchesSearch && matchesCategory;
+    });
+
+    count.textContent =
+        "Showing " + filtered.length +
+        " of " + pages.length + " links";
+
+    grid.innerHTML = "";
+
+    filtered.forEach(page => {
+
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const categoryLabel = document.createElement("div");
+        categoryLabel.className = "category";
+        categoryLabel.textContent = page.category;
+
+        const title = document.createElement("h3");
+        title.textContent = page.name;
+
+        const url = document.createElement("div");
+        url.className = "url";
+        url.textContent = page.url;
+
+        const buttons = document.createElement("div");
+        buttons.className = "buttons";
+
+        const openButton = document.createElement("a");
+        openButton.className = "btn btn-primary";
+        openButton.href = page.url;
+        openButton.target = "_blank";
+        openButton.rel = "noopener noreferrer";
+        openButton.textContent = "Open Page ↗";
+
+        const copyButton = document.createElement("button");
+        copyButton.className = "btn btn-secondary";
+        copyButton.type = "button";
+        copyButton.textContent = "Copy Link";
+
+        copyButton.addEventListener("click", async () => {
+
+            try {
+                await navigator.clipboard.writeText(page.url);
+                copyButton.textContent = "Copied!";
+            } catch (error) {
+
+                const temp = document.createElement("textarea");
+                temp.value = page.url;
+
+                document.body.appendChild(temp);
+                temp.select();
+
+                const copied = document.execCommand("copy");
+                temp.remove();
+
+                copyButton.textContent =
+                    copied ? "Copied!" : "Copy unavailable";
+            }
+
+            setTimeout(() => {
+                copyButton.textContent = "Copy Link";
+            }, 1800);
+        });
+
+        buttons.appendChild(openButton);
+        buttons.appendChild(copyButton);
+
+        card.appendChild(categoryLabel);
+        card.appendChild(title);
+        card.appendChild(url);
+        card.appendChild(buttons);
+
+        grid.appendChild(card);
+    });
+}
+
+// Search and filter
+search.addEventListener("input", renderPages);
+category.addEventListener("change", renderPages);
+
+// Load all pages
+renderPages();
+
+</script>
+
+</body>
+</html>
