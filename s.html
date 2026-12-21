@@ -513,6 +513,280 @@
             color: var(--muted); border: 1px solid rgba(255,255,255,0.08);
             border-radius: 30px; padding: 5px 14px; margin-bottom: 24px;
         }
+
+        /* ============================================================
+           NEXT YEAR SEMINARS — BEAUTIFIED SECTION
+           ============================================================ */
+        .ny-section {
+            padding: 90px 0 70px;
+            border-top: 1px solid var(--gold-border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ny-section::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 50%;
+            transform: translateX(-50%);
+            width: 200px; height: 1px;
+            background: linear-gradient(to right, transparent, var(--gold), transparent);
+        }
+
+        .ny-section::after {
+            content: '';
+            position: absolute;
+            top: -120px; left: 50%;
+            transform: translateX(-50%);
+            width: 600px; height: 400px;
+            background: radial-gradient(ellipse, rgba(201,168,76,0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .ny-header {
+            text-align: center;
+            margin-bottom: 56px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .ny-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 16px;
+            padding: 6px 18px;
+            border: 1px solid var(--gold-border);
+            border-radius: 30px;
+            background: rgba(201,168,76,0.06);
+        }
+
+        .ny-eyebrow i { font-size: 0.6rem; }
+
+        .ny-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2rem, 4.5vw, 3rem);
+            font-weight: 600;
+            color: var(--white);
+            letter-spacing: 0.02em;
+            margin-bottom: 12px;
+            line-height: 1.1;
+        }
+
+        .ny-title em {
+            font-style: italic;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .ny-sub {
+            font-size: 0.88rem;
+            color: var(--muted);
+            max-width: 520px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        .ny-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .ny-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(160deg, rgba(26,39,68,0.75) 0%, rgba(13,21,40,0.85) 100%);
+            border: 1px solid rgba(201,168,76,0.18);
+            border-radius: 18px;
+            padding: 26px 24px 22px;
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+            overflow: hidden;
+        }
+
+        .ny-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(to right, transparent, var(--gold), transparent);
+            opacity: 0.4;
+            transition: opacity 0.25s;
+        }
+
+        .ny-card::after {
+            content: '';
+            position: absolute;
+            top: -50%; right: -50%;
+            width: 200px; height: 200px;
+            background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+
+        .ny-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(201,168,76,0.45);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.45), 0 0 0 1px rgba(201,168,76,0.15);
+        }
+
+        .ny-card:hover::before { opacity: 1; }
+        .ny-card:hover::after { opacity: 1; }
+
+        .ny-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+        }
+
+        .ny-icon {
+            width: 46px; height: 46px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(201,168,76,0.22), rgba(201,168,76,0.06));
+            border: 1px solid rgba(201,168,76,0.35);
+            color: var(--gold-light);
+            font-size: 1.05rem;
+            flex-shrink: 0;
+        }
+
+        .ny-card.lowtier .ny-icon {
+            background: linear-gradient(135deg, rgba(255,140,56,0.22), rgba(255,140,56,0.06));
+            border-color: rgba(255,140,56,0.35);
+            color: var(--c-lowtier);
+        }
+
+        .ny-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 0.58rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+
+        .ny-tag.members {
+            background: rgba(211,47,47,0.16);
+            color: #ff6b6b;
+            border: 1px solid rgba(211,47,47,0.3);
+        }
+
+        .ny-tag.paid {
+            background: rgba(255,140,56,0.16);
+            color: var(--c-lowtier);
+            border: 1px solid rgba(255,140,56,0.3);
+        }
+
+        .ny-tag i { font-size: 0.5rem; }
+
+        .ny-card-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--white);
+            letter-spacing: 0.01em;
+            line-height: 1.2;
+            margin-bottom: 6px;
+        }
+
+        .ny-card-desc {
+            font-size: 0.78rem;
+            color: var(--muted);
+            line-height: 1.65;
+            margin-bottom: 20px;
+            flex: 1;
+        }
+
+        .ny-card-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.68rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-weight: 600;
+            margin-bottom: 18px;
+            padding-bottom: 16px;
+            border-bottom: 1px dashed rgba(201,168,76,0.2);
+        }
+
+        .ny-card-meta i {
+            font-size: 0.6rem;
+            opacity: 0.8;
+        }
+
+        .ny-card-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--gold-light);
+            background: rgba(201,168,76,0.08);
+            border: 1px solid rgba(201,168,76,0.35);
+            transition: all 0.25s ease;
+            width: 100%;
+        }
+
+        .ny-card-btn i {
+            font-size: 0.65rem;
+            transition: transform 0.25s;
+        }
+
+        .ny-card-btn:hover {
+            background: var(--gold);
+            color: var(--navy-deep);
+            border-color: var(--gold);
+            box-shadow: 0 8px 24px rgba(201,168,76,0.3);
+        }
+
+        .ny-card-btn:hover i { transform: translateX(3px); }
+
+        .ny-card.lowtier .ny-card-btn {
+            color: var(--c-lowtier);
+            background: rgba(255,140,56,0.08);
+            border-color: rgba(255,140,56,0.35);
+        }
+
+        .ny-card.lowtier .ny-card-btn:hover {
+            background: var(--c-lowtier);
+            color: var(--navy-deep);
+            border-color: var(--c-lowtier);
+            box-shadow: 0 8px 24px rgba(255,140,56,0.3);
+        }
+
+        @media (max-width: 640px) {
+            .ny-section { padding: 60px 0 50px; }
+            .ny-header { margin-bottom: 40px; }
+            .ny-grid { grid-template-columns: 1fr; gap: 16px; }
+            .ny-card { padding: 22px 20px 18px; }
+            .ny-card-title { font-size: 1.35rem; }
+        }
     </style>
 </head>
 <body>
@@ -603,100 +877,113 @@
             </div>
         </section>
 
-        <!-- NEXT YEAR SEMINARS — DATE TO BE ANNOUNCED -->
-        <section class="vc-section" style="padding: 50px 0 30px; border-top: 1px solid var(--gold-border);">
+        <!-- ============================================================
+             NEXT YEAR SEMINARS — BEAUTIFIED SECTION
+             ============================================================ -->
+        <section class="ny-section">
             <div class="container">
-                <div class="vc-section-header">
-                    <p class="header-eyebrow" style="text-align:left;margin-bottom:6px"><i class="fas fa-star" style="margin-right:6px"></i> Coming Soon</p>
-                    <h2 class="vc-section-title">Next Year Seminars</h2>
-                    <p class="vc-section-sub">Date to be announced — register your interest via the links below.</p>
+                <div class="ny-header">
+                    <div class="ny-eyebrow">
+                        <i class="fas fa-sparkles"></i> Coming Soon
+                    </div>
+                    <h2 class="ny-title">Next Year <em>Seminars</em></h2>
+                    <p class="ny-sub">Dates to be announced. Register your interest through the links below and be first to know when each seminar opens.</p>
                 </div>
-                <ul class="session-list">
-                    <li class="session-card seminar">
-                        <div class="sc-main" style="padding: 18px 22px;">
-                            <div class="sc-top-row">
-                                <span class="sc-type-label">2-Day Seminar</span>
-                                <span class="event-badge members"><i class="fas fa-lock"></i> MEMBERS ONLY</span>
-                            </div>
-                            <div class="sc-title">Emotional Mastery — Date to be announced</div>
+
+                <div class="ny-grid">
+
+                    <div class="ny-card">
+                        <div class="ny-card-top">
+                            <div class="ny-icon"><i class="fas fa-heart-pulse"></i></div>
+                            <span class="ny-tag members"><i class="fas fa-lock"></i> Members Only</span>
                         </div>
-                        <div class="sc-action">
-                            <a href="https://accessworldseminars-ship-it.github.io/results/2dayemotionalmastery" target="_blank" class="sc-btn"><i class="fas fa-star"></i> Seminar hub</a>
+                        <h3 class="ny-card-title">Emotional Mastery</h3>
+                        <p class="ny-card-desc">A 2-day deep dive into emotional regulation, resilience, and mastering the inner game.</p>
+                        <div class="ny-card-meta"><i class="fas fa-calendar"></i> Date to be announced</div>
+                        <a href="https://accessworldseminars-ship-it.github.io/results/2dayemotionalmastery" target="_blank" class="ny-card-btn">
+                            Seminar Hub <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+
+                    <div class="ny-card">
+                        <div class="ny-card-top">
+                            <div class="ny-icon"><i class="fas fa-heart"></i></div>
+                            <span class="ny-tag members"><i class="fas fa-lock"></i> Members Only</span>
                         </div>
-                    </li>
-                    <li class="session-card seminar">
-                        <div class="sc-main" style="padding: 18px 22px;">
-                            <div class="sc-top-row">
-                                <span class="sc-type-label">2-Day Seminar</span>
-                                <span class="event-badge members"><i class="fas fa-lock"></i> MEMBERS ONLY</span>
-                            </div>
-                            <div class="sc-title">Health — Date to be announced</div>
+                        <h3 class="ny-card-title">Health</h3>
+                        <p class="ny-card-desc">A 2-day seminar on vitality, wellbeing, and building sustainable health habits that last.</p>
+                        <div class="ny-card-meta"><i class="fas fa-calendar"></i> Date to be announced</div>
+                        <a href="https://accessworldseminars-ship-it.github.io/results/2dayhealthseminar" target="_blank" class="ny-card-btn">
+                            Seminar Hub <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+
+                    <div class="ny-card">
+                        <div class="ny-card-top">
+                            <div class="ny-icon"><i class="fas fa-compass"></i></div>
+                            <span class="ny-tag members"><i class="fas fa-lock"></i> Members Only</span>
                         </div>
-                        <div class="sc-action">
-                            <a href="https://accessworldseminars-ship-it.github.io/results/2dayhealthseminar" target="_blank" class="sc-btn"><i class="fas fa-star"></i> Seminar hub</a>
+                        <h3 class="ny-card-title">Life Skills</h3>
+                        <p class="ny-card-desc">A 2-day foundational seminar covering the core skills for a confident, purposeful life.</p>
+                        <div class="ny-card-meta"><i class="fas fa-calendar"></i> Date to be announced</div>
+                        <a href="https://accessworldseminars-ship-it.github.io/results/2daylifeskillsprogram" target="_blank" class="ny-card-btn">
+                            Seminar Hub <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+
+                    <div class="ny-card">
+                        <div class="ny-card-top">
+                            <div class="ny-icon"><i class="fas fa-brain"></i></div>
+                            <span class="ny-tag members"><i class="fas fa-lock"></i> Members Only</span>
                         </div>
-                    </li>
-                    <li class="session-card seminar">
-                        <div class="sc-main" style="padding: 18px 22px;">
-                            <div class="sc-top-row">
-                                <span class="sc-type-label">2-Day Seminar</span>
-                                <span class="event-badge members"><i class="fas fa-lock"></i> MEMBERS ONLY</span>
-                            </div>
-                            <div class="sc-title">Life Skills — Date to be announced</div>
+                        <h3 class="ny-card-title">Nervous System Reprogramming</h3>
+                        <p class="ny-card-desc">A 2-day seminar on rewiring the nervous system for calm, clarity, and lasting change.</p>
+                        <div class="ny-card-meta"><i class="fas fa-calendar"></i> Date to be announced</div>
+                        <a href="https://accessworldseminars-ship-it.github.io/results/2dayNSRseminar" target="_blank" class="ny-card-btn">
+                            Seminar Hub <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+
+                    <div class="ny-card">
+                        <div class="ny-card-top">
+                            <div class="ny-icon"><i class="fas fa-handshake"></i></div>
+                            <span class="ny-tag members"><i class="fas fa-lock"></i> Members Only</span>
                         </div>
-                        <div class="sc-action">
-                            <a href="https://accessworldseminars-ship-it.github.io/results/2daylifeskillsprogram" target="_blank" class="sc-btn"><i class="fas fa-star"></i> Seminar hub</a>
+                        <h3 class="ny-card-title">Relationships</h3>
+                        <p class="ny-card-desc">A 2-day seminar on connection, communication, and building relationships that thrive.</p>
+                        <div class="ny-card-meta"><i class="fas fa-calendar"></i> Date to be announced</div>
+                        <a href="https://accessworldseminars-ship-it.github.io/results/2dayrelationships" target="_blank" class="ny-card-btn">
+                            Seminar Hub <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+
+                    <div class="ny-card lowtier">
+                        <div class="ny-card-top">
+                            <div class="ny-icon"><i class="fas fa-user-tie"></i></div>
+                            <span class="ny-tag paid"><i class="fas fa-ticket"></i> Paid</span>
                         </div>
-                    </li>
-                    <li class="session-card seminar">
-                        <div class="sc-main" style="padding: 18px 22px;">
-                            <div class="sc-top-row">
-                                <span class="sc-type-label">2-Day Seminar</span>
-                                <span class="event-badge members"><i class="fas fa-lock"></i> MEMBERS ONLY</span>
-                            </div>
-                            <div class="sc-title">Nervous System Reprogramming — Date to be announced</div>
+                        <h3 class="ny-card-title">Become a World-Class Coach</h3>
+                        <p class="ny-card-desc">A 4-hour intensive on the mindset, method, and skills of world-class coaching.</p>
+                        <div class="ny-card-meta"><i class="fas fa-calendar"></i> Date to be announced</div>
+                        <a href="https://accessworldseminars-ship-it.github.io/results/BecomeACoach__--" target="_blank" class="ny-card-btn">
+                            Register Interest <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+
+                    <div class="ny-card lowtier">
+                        <div class="ny-card-top">
+                            <div class="ny-icon"><i class="fas fa-wand-magic-sparkles"></i></div>
+                            <span class="ny-tag paid"><i class="fas fa-ticket"></i> Paid</span>
                         </div>
-                        <div class="sc-action">
-                            <a href="https://accessworldseminars-ship-it.github.io/results/2dayNSRseminar" target="_blank" class="sc-btn"><i class="fas fa-star"></i> Seminar hub</a>
-                        </div>
-                    </li>
-                    <li class="session-card seminar">
-                        <div class="sc-main" style="padding: 18px 22px;">
-                            <div class="sc-top-row">
-                                <span class="sc-type-label">2-Day Seminar</span>
-                                <span class="event-badge members"><i class="fas fa-lock"></i> MEMBERS ONLY</span>
-                            </div>
-                            <div class="sc-title">Relationships — Date to be announced</div>
-                        </div>
-                        <div class="sc-action">
-                            <a href="https://accessworldseminars-ship-it.github.io/results/2dayrelationships" target="_blank" class="sc-btn"><i class="fas fa-star"></i> Seminar hub</a>
-                        </div>
-                    </li>
-                    <li class="session-card lowtier">
-                        <div class="sc-main" style="padding: 18px 22px;">
-                            <div class="sc-top-row">
-                                <span class="sc-type-label">4-Hour Seminar</span>
-                                <span class="event-badge paid"><i class="fas fa-ticket"></i> PAID</span>
-                            </div>
-                            <div class="sc-title">How to Become a World-Class Coach — Date to be announced</div>
-                        </div>
-                        <div class="sc-action">
-                            <a href="https://accessworldseminars-ship-it.github.io/results/BecomeACoach__--" target="_blank" class="sc-btn"><i class="fas fa-ticket"></i> Register</a>
-                        </div>
-                    </li>
-                    <li class="session-card lowtier">
-                        <div class="sc-main" style="padding: 18px 22px;">
-                            <div class="sc-top-row">
-                                <span class="sc-type-label">6-Hour Seminar</span>
-                                <span class="event-badge paid"><i class="fas fa-ticket"></i> PAID</span>
-                            </div>
-                            <div class="sc-title">Unlock Your Incredible Self — Date to be announced</div>
-                        </div>
-                        <div class="sc-action">
-                            <a href="https://accessworldseminars-ship-it.github.io/results/unlock" target="_blank" class="sc-btn"><i class="fas fa-ticket"></i> Register</a>
-                        </div>
-                    </li>
-                </ul>
+                        <h3 class="ny-card-title">Unlock Your Incredible Self</h3>
+                        <p class="ny-card-desc">A 6-hour breakthrough event designed to unlock your potential and reset your direction.</p>
+                        <div class="ny-card-meta"><i class="fas fa-calendar"></i> Date to be announced</div>
+                        <a href="https://accessworldseminars-ship-it.github.io/results/unlock" target="_blank" class="ny-card-btn">
+                            Register Interest <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+
+                </div>
             </div>
         </section>
 
@@ -792,11 +1079,9 @@
             // ===== 2027 =====
             // JANUARY
             { date: "2027-01-08", time: "07:00", type: "coaching", title: "Group Coaching and Mentoring Session (7:00–8:30am)", link: GROUP_LINK },
-            { date: "2027-01-08", time: "09:00", type: "intro", title: "Free Introduction Webinar", link: ZOOM_LINK },
-            { date: "2027-01-15", time: "11:00", type: "intro", title: "Free Introduction Webinar", link: ZOOM_LINK },
+            { date: "2027-01-14", time: "19:00", type: "intro", title: "Free Introduction Webinar", link: ZOOM_LINK },
             { date: "2027-01-22", time: "09:00", type: "coaching", title: "Group Coaching and Mentoring Session", link: GROUP_LINK },
             { date: "2027-01-22", time: "11:00", type: "intro", title: "Free Introduction Webinar", link: ZOOM_LINK },
-            { date: "2027-01-28", time: "07:00", type: "thu", title: "Monthly Thursday Session", link: GROUP_LINK },
             { date: "2027-01-29", time: "07:00", type: "lowtier", title: "Unlock Your Incredible Self (6-hour event, 7:00am–1:00pm)", link: UNLOCK_LINK },
 
             // FEBRUARY (Seminar month – NSR)
