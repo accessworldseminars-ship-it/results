@@ -2,153 +2,279 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Josh's Xbox 360 LAN Library</title>
+
 <style>
 :root {
-  color-scheme: dark;
-  --bg:#0b1220;
-  --panel:#17243a;
-  --border:#344763;
-  --text:#f2f6ff;
-  --muted:#afc0d8;
-  --green:#78e5a5;
+  --green:#72c837;
+  --dark:#101820;
+  --panel:#1c2935;
+  --text:#f4f7fa;
+  --muted:#b6c5d2;
 }
+
 * {box-sizing:border-box}
+
 body {
   margin:0;
-  font:15px/1.5 system-ui,Arial,sans-serif;
+  background:linear-gradient(135deg,#182b38,#0b1118);
   color:var(--text);
-  background:linear-gradient(135deg,#20385a,var(--bg) 35%);
-  min-height:100vh;
+  font-family:Arial,Helvetica,sans-serif;
+  line-height:1.5;
 }
-header,main,footer {max-width:1200px;margin:auto;padding:22px}
-header {padding-top:38px}
-h1 {font-size:clamp(2rem,5vw,3.3rem);margin:8px 0}
-h2 {font-size:1.4rem}
-h3 {font-size:1.05rem;margin:10px 0}
-p {margin:8px 0}
-.accent {color:var(--green)}
-.muted {color:var(--muted)}
+
+header {
+  background:linear-gradient(120deg,#f7fff8,#e4f4e7);
+  color:#225b27;
+  padding:25px;
+  text-align:center;
+  border-bottom:5px solid var(--green);
+}
+
+.logo {
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  font-size:35px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+
+.logo-icon {
+  display:grid;
+  place-items:center;
+  width:65px;
+  height:65px;
+  background:linear-gradient(135deg,#87e24a,#25842a);
+  border-radius:50%;
+  color:white;
+  font-size:43px;
+  box-shadow:0 4px 15px #459e4670;
+}
+
+header h1 {margin:12px 0 5px}
+header p {margin:5px;color:#466b4c}
+
+main {
+  max-width:1250px;
+  margin:auto;
+  padding:20px;
+}
+
 .stats {
   display:grid;
   grid-template-columns:repeat(4,1fr);
   gap:12px;
-  margin:25px 0;
+  margin-bottom:22px;
 }
-.stat,.panel,.game {
+
+.stat {
   background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:14px;
-  padding:17px;
+  padding:20px;
+  border-radius:12px;
+  text-align:center;
+  border:1px solid #354958;
 }
-.stat strong {display:block;font-size:1.9rem;color:var(--green)}
-.stat span {color:var(--muted)}
-nav,.filters,.buttons {
+
+.stat strong {
+  display:block;
+  color:var(--green);
+  font-size:29px;
+}
+
+nav,.buttons {
   display:flex;
   flex-wrap:wrap;
   gap:9px;
   margin:15px 0;
 }
-button,input,select {font:inherit}
+
 button {
-  padding:11px 15px;
+  background:#263c4b;
   color:white;
-  background:#263b59;
-  border:1px solid #526783;
-  border-radius:9px;
+  border:1px solid #536d7d;
+  padding:11px 15px;
+  border-radius:8px;
   cursor:pointer;
+  font-weight:bold;
 }
+
 button:hover,button.active {
-  background:#286b4e;
-  border-color:var(--green);
+  background:#39852d;
+  border-color:#9df07c;
 }
-button:focus-visible,input:focus-visible,select:focus-visible {
-  outline:3px solid var(--green);
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline:3px solid #a0f477;
   outline-offset:2px;
 }
-input,select {
-  padding:12px;
-  background:#0e192b;
-  border:1px solid #526783;
-  border-radius:9px;
-  color:white;
-  width:100%;
+
+.panel {
+  background:var(--panel);
+  padding:20px;
+  border:1px solid #354958;
+  border-radius:13px;
+  margin:18px 0;
 }
-label {display:block;color:var(--muted);font-weight:600}
-label input,label select {margin-top:6px}
+
 .controls {
   display:grid;
   grid-template-columns:2fr 1fr 1fr;
   gap:12px;
-  margin:18px 0;
+  margin:15px 0;
 }
-.planner {
+
+input,select {
+  width:100%;
+  padding:12px;
+  border-radius:8px;
+  background:#101d29;
+  color:white;
+  border:1px solid #526c7d;
+  font:inherit;
+}
+
+label {
+  display:block;
+  color:var(--muted);
+  font-weight:bold;
+}
+
+label input,label select {margin-top:7px}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+}
+
+.card {
+  background:#1b2a36;
+  border:1px solid #385061;
+  border-top:4px solid var(--green);
+  border-radius:12px;
+  padding:16px;
+  min-width:0;
+}
+
+.card h3 {margin:8px 0;font-size:18px}
+.card p {font-size:13px;color:var(--muted)}
+
+.tag {
+  display:inline-block;
+  background:#34516a;
+  padding:4px 8px;
+  margin:3px;
+  border-radius:5px;
+  font-size:12px;
+  font-weight:bold;
+}
+
+.tag.coop {background:#27613c}
+.tag.warn {background:#775b27}
+
+.cover {
+  height:145px;
+  border:2px solid #66b942;
+  border-radius:8px;
+  background:linear-gradient(135deg,#287b37,#102d35);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:15px;
+  margin-bottom:12px;
+  font-weight:bold;
+  position:relative;
+  overflow:hidden;
+}
+
+.cover::before {
+  content:"XBOX 360";
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  background:#effff0;
+  color:#39812e;
+  font-size:10px;
+  padding:3px;
+  letter-spacing:2px;
+}
+
+.cover img {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  background:#152332;
+}
+
+.cover img[hidden] {display:none}
+
+.group {
+  grid-column:1/-1;
+  color:#9be579;
+  border-bottom:1px solid #4b6759;
+  padding-bottom:8px;
+  margin-top:18px;
+}
+
+.planner-grid {
   display:grid;
   grid-template-columns:repeat(4,1fr);
   gap:12px;
 }
-.grid {
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:12px;
-  margin-top:18px;
-}
-.game {min-width:0}
-.game p {font-size:.86rem;color:var(--muted)}
-.tag {
-  display:inline-block;
-  margin:3px 4px 3px 0;
-  padding:3px 8px;
-  background:#294568;
-  border-radius:6px;
-  font-size:.76rem;
-  font-weight:700;
-}
-.tag.coop {background:#20563e;color:#bdf6d3}
-.tag.warn {background:#5c421b;color:#ffe2a5}
+
 .notice {
-  background:#382d20;
-  border-left:4px solid #e9b861;
-  padding:14px;
-  border-radius:8px;
-  margin:18px 0;
+  background:#233b2c;
+  border-left:4px solid var(--green);
+  padding:15px;
+  margin:15px 0;
+  border-radius:7px;
 }
-.group {
-  grid-column:1/-1;
-  border-bottom:1px solid var(--border);
-  color:var(--green);
-  padding-bottom:6px;
-}
+
 .results {
   display:flex;
   justify-content:space-between;
   align-items:center;
-  gap:10px;
-  margin-top:20px;
+  flex-wrap:wrap;
+  gap:12px;
+  margin:20px 0;
 }
+
 [hidden] {display:none!important}
-a {color:#9bd9ff}
-footer {color:var(--muted);padding-bottom:45px}
+
+footer {
+  text-align:center;
+  padding:30px;
+  color:var(--muted);
+}
+
 @media(max-width:850px) {
   .grid {grid-template-columns:repeat(2,1fr)}
-  .planner {grid-template-columns:repeat(2,1fr)}
-  .controls {grid-template-columns:1fr 1fr}
-  .controls input {grid-column:1/-1}
-}
-@media(max-width:550px) {
-  header,main,footer {padding:15px}
-  .grid,.planner,.controls {grid-template-columns:1fr}
-  .controls input {grid-column:auto}
   .stats {grid-template-columns:repeat(2,1fr)}
-  .results {align-items:flex-start;flex-direction:column}
+  .planner-grid {grid-template-columns:repeat(2,1fr)}
 }
+
+@media(max-width:550px) {
+  main {padding:12px}
+  .grid,.controls,.planner-grid {
+    grid-template-columns:1fr;
+  }
+  .logo {font-size:24px}
+  .logo-icon {width:48px;height:48px;font-size:32px}
+}
+
 @media print {
   body {background:white;color:black}
-  nav,.controls,.buttons,#planner {display:none!important}
-  .game,.panel {break-inside:avoid;border-color:#999}
-  .game {color:black;background:white}
-  .game p {color:#333}
+  nav,.buttons,#filters,#planner {display:none!important}
+  .card {background:white;color:black;break-inside:avoid}
+  .card p {color:#333}
 }
 </style>
 </head>
@@ -156,301 +282,299 @@ footer {color:var(--muted);padding-bottom:45px}
 <body>
 
 <header>
-  <div class="accent"><strong>XBOX 360 SYSTEM LINK</strong></div>
-  <h1>Josh's LAN Library <span class="accent">360</span></h1>
-  <p class="muted">
-    Complete multiplayer collection, co-op reference and LAN party planner.
-  </p>
-
-  <div class="stats">
-    <div class="stat"><strong id="total">85</strong><span>Games</span></div>
-    <div class="stat"><strong>22</strong><span>Xbox 360 consoles</span></div>
-    <div class="stat"><strong>8</strong><span>Player categories</span></div>
-    <div class="stat"><strong>4</strong><span>Network switches</span></div>
+  <div class="logo">
+    <span class="logo-icon">X</span>
+    <span>XBOX 360</span>
   </div>
-
-  <div class="notice">
-    <strong>Compatibility note:</strong>
-    Player limits are compiled from Xbox 360 System Link catalogues.
-    Some games have different limits for campaign, co-op and versus.
-    Not every mode has been independently tested offline.
-  </div>
+  <h1>JOSH'S SYSTEM LINK LIBRARY</h1>
+  <p>Xbox 360 LAN Gaming Collection & Party Planner</p>
 </header>
 
 <main>
 
-<nav aria-label="Main navigation">
-  <button class="active" data-page="all">All Games</button>
+<div class="stats">
+  <div class="stat"><strong id="total">85</strong>Games</div>
+  <div class="stat"><strong>22</strong>Xbox Consoles</div>
+  <div class="stat"><strong>8</strong>Player Categories</div>
+  <div class="stat"><strong>4</strong>Network Switches</div>
+</div>
+
+<nav>
+  <button data-page="all" class="active">All Games</button>
   <button data-page="players">Player Categories</button>
-  <button data-page="planner">LAN Party Planner</button>
   <button data-page="coop">Co-op Games</button>
   <button data-page="versus">Adversarial Games</button>
+  <button data-page="planner">LAN Party Planner</button>
 </nav>
 
-<section class="panel" id="browse">
-  <h2 id="heading">All 85 Games</h2>
-  <p class="muted" id="description">
-    Browse your complete Xbox 360 collection.
-  </p>
+<section class="panel" id="filters">
 
-  <div class="controls">
-    <input id="search" type="search" placeholder="Search games...">
+<h2>Browse Games</h2>
 
-    <select id="category">
-      <option value="all">All player counts</option>
-      <option>16P+</option>
-      <option>12P</option>
-      <option>10P</option>
-      <option>8P</option>
-      <option>6P</option>
-      <option>4P</option>
-      <option>3P</option>
-      <option>2P</option>
-    </select>
+<div class="buttons">
+  <button data-sort="az" class="active">A–Z</button>
+  <button data-sort="players">Player Count</button>
+  <button data-sort="company">Company</button>
+  <button data-sort="genre">Genre</button>
+  <button data-sort="type">Game Type</button>
+  <button data-sort="mode">Co-op / Versus</button>
+</div>
 
-    <select id="genre">
-      <option value="all">All genres</option>
-      <option>Call of Duty</option>
-      <option>Halo</option>
-      <option>Gears of War</option>
-      <option>Tom Clancy</option>
-      <option>Shooters</option>
-      <option>Racing</option>
-      <option>Other</option>
-    </select>
-  </div>
+<div class="controls">
+  <input id="search" type="search" placeholder="Search all games...">
 
-  <div class="buttons">
-    <button data-coop="all" class="active">All Modes</button>
-    <button data-coop="4">4P Co-op</button>
-    <button data-coop="3">3P Co-op</button>
-    <button data-coop="2">2P Co-op</button>
-  </div>
+  <select id="capacity">
+    <option value="all">All Player Counts</option>
+    <option>16P+</option>
+    <option>12P</option>
+    <option>10P</option>
+    <option>8P</option>
+    <option>6P</option>
+    <option>4P</option>
+    <option>3P</option>
+    <option>2P</option>
+  </select>
+
+  <select id="genre">
+    <option value="all">All Genres</option>
+    <option>Call of Duty</option>
+    <option>Halo</option>
+    <option>Gears of War</option>
+    <option>Tom Clancy</option>
+    <option>Shooters</option>
+    <option>Racing</option>
+    <option>Other</option>
+  </select>
+</div>
+
+<div class="buttons">
+  <button data-coop="all" class="active">All Modes</button>
+  <button data-coop="4">4P Co-op</button>
+  <button data-coop="3">3P Co-op</button>
+  <button data-coop="2">2P Co-op</button>
+</div>
+
+<label>
+  <input type="checkbox" id="showCovers" style="width:auto">
+  Show / Hide Game Thumbnails
+</label>
+
 </section>
 
 <section class="panel" id="planner" hidden>
-  <h2>LAN Party Planner</h2>
-  <p class="muted">
-    Choose how many people are attending and what type of games you want.
-  </p>
 
-  <div class="planner">
-    <label>Number of players
-      <input type="number" id="people" value="10" min="2" max="22">
-    </label>
+<h2>LAN Party Planner</h2>
 
-    <label>Game type
-      <select id="style">
-        <option value="any">Any multiplayer</option>
-        <option value="versus">Adversarial / Versus</option>
-        <option value="coop">Cooperative</option>
-      </select>
-    </label>
+<div class="planner-grid">
 
-    <label>Session arrangement
-      <select id="arrangement">
-        <option value="together">Everyone in one game</option>
-        <option value="split">Allow smaller groups</option>
-      </select>
-    </label>
+<label>Number of People
+<input id="people" type="number" min="2" max="22" value="10">
+</label>
 
-    <label>Genre
-      <select id="planGenre">
-        <option value="all">Any genre</option>
-        <option>Call of Duty</option>
-        <option>Halo</option>
-        <option>Gears of War</option>
-        <option>Tom Clancy</option>
-        <option>Shooters</option>
-        <option>Racing</option>
-        <option>Other</option>
-      </select>
-    </label>
-  </div>
+<label>Game Type
+<select id="style">
+  <option value="any">Any Multiplayer</option>
+  <option value="versus">Adversarial / Versus</option>
+  <option value="coop">Cooperative</option>
+</select>
+</label>
 
-  <div class="notice" id="advice" aria-live="polite"></div>
+<label>Session Type
+<select id="session">
+  <option value="together">Everyone Together</option>
+  <option value="split">Smaller Groups</option>
+</select>
+</label>
+
+<label>Genre
+<select id="planGenre">
+  <option value="all">Any Genre</option>
+  <option>Call of Duty</option>
+  <option>Halo</option>
+  <option>Gears of War</option>
+  <option>Tom Clancy</option>
+  <option>Shooters</option>
+  <option>Racing</option>
+  <option>Other</option>
+</select>
+</label>
+
+</div>
+
+<div class="notice" id="advice"></div>
+
 </section>
 
 <div class="results">
   <strong id="count"></strong>
   <div class="buttons">
-    <button id="reset">Reset Filters</button>
-    <button id="print">Print List</button>
+    <button id="reset">Reset</button>
+    <button id="print">Print</button>
   </div>
 </div>
 
-<section class="grid" id="games" aria-live="polite"></section>
+<div id="games" class="grid"></div>
 
-<section class="panel" style="margin-top:30px">
-  <h2>Player Categories</h2>
-  <p>16P+: 16 or more players</p>
-  <p>12P: 12–15 players</p>
-  <p>10P: 10–11 players</p>
-  <p>8P: 8–9 players</p>
-  <p>6P: 6–7 players</p>
-  <p>4P: 4–5 players</p>
-  <p>3P: 3 players</p>
-  <p>2P: 2 players</p>
-
-  <h2>Reference Sources</h2>
-  <ul>
-    <li>
-      <a href="https://www.teamxlink.co.uk/wiki/Xbox_360">
-        Team XLink Xbox 360 Compatibility List
-      </a>
-    </li>
-    <li>
-      <a href="https://en.wikipedia.org/wiki/List_of_Xbox_360_System_Link_games">
-        Xbox 360 System Link Games
-      </a>
-    </li>
-    <li>
-      <a href="https://support.xbox.com/en-MY/help/xbox-360/console/connect-system-link-play">
-        Microsoft System Link Instructions
-      </a>
-    </li>
-  </ul>
+<section class="panel">
+<h2>About This Library</h2>
+<p>
+This is an independent Xbox 360 System Link reference.
+Player capacities are based on published compatibility lists.
+Some games have different limits for cooperative and competitive modes.
+</p>
+<p>
+Actual game covers can be added to a folder named
+<strong>covers</strong> in your GitHub repository.
+For example: <code>covers/halo-3.jpg</code>.
+</p>
+<p>
+The built-in game thumbnails, search, sorting and party planner
+work without an internet connection.
+</p>
 </section>
 
 </main>
 
 <footer>
-  Josh's Xbox 360 LAN Library | Offline Reference | GitHub Pages
+Josh's Xbox 360 LAN Library | Independent Fan Project
 </footer>
 
 <script>
 "use strict";
 
 /*
-DATA FORMAT:
-Title | Genre | Maximum Players | Player Category |
-Co-op Player Counts | Notes
-
-These are reported multiplayer capacities.
-Some game modes have lower limits.
+Game data:
+Title | Genre | Players | Category | Co-op | Company | Notes
 */
 
 const raw = `
-Call of Duty 2|Call of Duty|16|16P+||
-Call of Duty 4: Modern Warfare|Call of Duty|24|16P+||
-Call of Duty: World at War|Call of Duty|18|16P+|4,2|Campaign and Zombies
-Call of Duty: Modern Warfare 2|Call of Duty|18|16P+||
-Call of Duty: Black Ops|Call of Duty|18|16P+|4,2|Zombies
-Call of Duty: Modern Warfare 3|Call of Duty|18|16P+||
-Call of Duty: Black Ops II|Call of Duty|16|16P+|4,2|Zombies; published limits vary
-Call of Duty: Ghosts|Call of Duty|12|12P|4,2|Extinction; title update may be needed
-Call of Duty: Advanced Warfare|Call of Duty|12|12P|4,2|Exo Survival and Zombies; updates or DLC may be needed
-Call of Duty: Black Ops III|Call of Duty|12|12P||
-Halo 3|Halo|16|16P+|4,2|Campaign
-Halo 3: ODST|Halo|16|16P+|4,2|Firefight; 16P applies to Halo 3 multiplayer disc
-Halo: Reach|Halo|16|16P+|4,2|Campaign and Firefight
-Halo 4|Halo|16|16P+|4,2|Campaign; Spartan Ops requires online access
-Halo: Combat Evolved Anniversary|Halo|16|16P+|2|2P campaign; 16P applies to Reach multiplayer content
-Halo Wars|Halo|6|6P|2|Campaign co-op
-Gears of War|Gears of War|8|8P|2|Campaign
-Gears of War 2|Gears of War|10|10P|2|Campaign; Horde up to 5P
-Gears of War 3|Gears of War|10|10P|4,2|Campaign; Horde up to 5P
-Gears of War: Judgment|Gears of War|10|10P|4,2|Campaign; Survival up to 5P
-Rainbow Six: Vegas|Tom Clancy|16|16P+|2|Co-op mode
-Rainbow Six: Vegas 2|Tom Clancy|16|16P+|2|Campaign co-op
-Ghost Recon Advanced Warfighter|Tom Clancy|16|16P+||
-Ghost Recon Advanced Warfighter 2|Tom Clancy|16|16P+||
-Ghost Recon: Future Soldier|Tom Clancy|16|16P+|4,2|Campaign co-op
-Splinter Cell: Double Agent|Tom Clancy|6|6P||
-Splinter Cell: Conviction|Tom Clancy|2|2P|2|Co-op campaign
-H.A.W.X.|Tom Clancy|8|8P||
-H.A.W.X. 2|Tom Clancy|8|8P||
-Left 4 Dead|Shooters|8|8P|4,2|Campaign and Survival; 8P versus
-Left 4 Dead 2|Shooters|8|8P|4,2|Campaign and Survival; 8P versus
-F.E.A.R. 2: Project Origin|Shooters|16|16P+||
-Frontlines: Fuel of War|Shooters|16|16P+||
-Far Cry 2|Shooters|16|16P+||
-Blazing Angels: Squadrons of WWII|Shooters|16|16P+||
-Blazing Angels 2: Secret Missions of WWII|Shooters|16|16P+||
-Soldier of Fortune: Payback|Shooters|12|12P||
-Operation Flashpoint: Dragon Rising|Shooters|4|4P|4,2|Campaign
-Operation Flashpoint: Red River|Shooters|4|4P|4,2|Campaign
-Spec Ops: The Line|Shooters|8|8P|2|Co-op mode; not story campaign
-Red Faction: Guerrilla|Shooters|16|16P+||
-Red Faction: Armageddon|Shooters|?|8P||Offline player limit unverified
-The Outfit|Shooters|8|8P|2|Cooperative multiplayer
-Conflict: Denied Ops|Shooters|16|16P+||
-007: Quantum of Solace|Shooters|12|12P||
-Aliens: Colonial Marines|Shooters|12|12P|4,2|Campaign
-America's Army: True Soldiers|Shooters|16|16P+||
-Call of Juarez: Bound in Blood|Shooters|12|12P|2|Co-op listing requires verification
-Dark Sector|Shooters|10|10P||
-Enemy Territory: Quake Wars|Shooters|16|16P+||Bots available
-Far Cry Instincts: Predator|Shooters|16|16P+||
-Homefront|Shooters|16|16P+||
-Legendary|Shooters|8|8P||
-Monster Madness: Battle for Suburbia|Shooters|16|16P+||Survival co-op mode
-Hunted: The Demon's Forge|Shooters|2|2P|2|Co-op campaign; verify offline LAN
-Condemned 2: Bloodshot|Shooters|8|8P||
-Shaun White Snowboarding|Shooters|16|16P+||
-DiRT 2|Racing|8|8P||
-DiRT 3|Racing|8|8P||
-GRID (2008)|Racing|12|12P||
-Project Gotham Racing 3|Racing|8|8P||
-Project Gotham Racing 4|Racing|8|8P||
-Blur|Racing|20|16P+||
-Stuntman: Ignition|Racing|8|8P||
-Fatal Inertia|Racing|8|8P||
-Baja: Edge of Control|Racing|16|16P+||
-Forza Motorsport 2|Racing|8|8P||
-Race Pro|Racing|12|12P||
-MX vs. ATV Untamed|Racing|12|12P||
-Nail'd|Racing|12|12P||
-Midnight Club: Los Angeles|Racing|16|16P+||
-F1 2013|Racing|16|16P+||
-MotoGP 07|Racing|16|16P+||
-Borderlands|Other|4|4P|4,2|Campaign
-Borderlands 2|Other|4|4P|4,2|Campaign
-Borderlands: The Pre-Sequel|Other|4|4P|4,2|Campaign
-Dead Island|Other|4|4P|4,2|Campaign
-Dead Island: Riptide|Other|4|4P|4,2|Campaign
-Saints Row|Other|12|12P||
-Saints Row 2|Other|12|12P|2|Campaign
-Saints Row: The Third|Other|2|2P|2|Campaign; online pass may be required
-The Lord of the Rings: War in the North|Other|3|3P|3,2|Campaign
-Resident Evil 5|Other|4|4P|2|Campaign is 2P, not 4P
-Diablo III|Other|4|4P|4,2|Campaign
-Diablo III: Reaper of Souls|Other|4|4P|4,2|Campaign
+Call of Duty 2|Call of Duty|16|16P+||Activision|
+Call of Duty 4: Modern Warfare|Call of Duty|24|16P+||Activision|
+Call of Duty: World at War|Call of Duty|18|16P+|4,2|Activision|Campaign and Zombies
+Call of Duty: Modern Warfare 2|Call of Duty|18|16P+||Activision|
+Call of Duty: Black Ops|Call of Duty|18|16P+|4,2|Activision|Zombies
+Call of Duty: Modern Warfare 3|Call of Duty|18|16P+||Activision|
+Call of Duty: Black Ops II|Call of Duty|16|16P+|4,2|Activision|Zombies
+Call of Duty: Ghosts|Call of Duty|12|12P|4,2|Activision|Extinction
+Call of Duty: Advanced Warfare|Call of Duty|12|12P|4,2|Activision|Exo Survival
+Call of Duty: Black Ops III|Call of Duty|12|12P||Activision|
+Halo 3|Halo|16|16P+|4,2|Microsoft|Campaign
+Halo 3: ODST|Halo|16|16P+|4,2|Microsoft|Firefight; 16P applies to multiplayer disc
+Halo: Reach|Halo|16|16P+|4,2|Microsoft|Campaign and Firefight
+Halo 4|Halo|16|16P+|4,2|Microsoft|Campaign
+Halo: Combat Evolved Anniversary|Halo|16|16P+|2|Microsoft|2P campaign; Reach multiplayer content
+Halo Wars|Halo|6|6P|2|Microsoft|Strategy; campaign co-op
+Gears of War|Gears of War|8|8P|2|Microsoft|Campaign
+Gears of War 2|Gears of War|10|10P|2|Microsoft|Campaign; Horde up to 5P
+Gears of War 3|Gears of War|10|10P|4,2|Microsoft|Campaign; Horde up to 5P
+Gears of War: Judgment|Gears of War|10|10P|4,2|Microsoft|Campaign; Survival up to 5P
+Rainbow Six: Vegas|Tom Clancy|16|16P+|2|Ubisoft|Co-op
+Rainbow Six: Vegas 2|Tom Clancy|16|16P+|2|Ubisoft|Campaign co-op
+Ghost Recon Advanced Warfighter|Tom Clancy|16|16P+||Ubisoft|
+Ghost Recon Advanced Warfighter 2|Tom Clancy|16|16P+||Ubisoft|
+Ghost Recon: Future Soldier|Tom Clancy|12|12P|4,2|Ubisoft|12P adversarial; 4P co-op
+Splinter Cell: Double Agent|Tom Clancy|6|6P||Ubisoft|
+Splinter Cell: Conviction|Tom Clancy|2|2P|2|Ubisoft|Co-op campaign
+H.A.W.X.|Tom Clancy|8|8P||Ubisoft|
+H.A.W.X. 2|Tom Clancy|8|8P||Ubisoft|
+Left 4 Dead|Shooters|8|8P|4,2|Valve|Campaign and versus
+Left 4 Dead 2|Shooters|8|8P|4,2|Valve|Campaign and versus
+F.E.A.R. 2: Project Origin|Shooters|16|16P+||Warner Bros.|
+Frontlines: Fuel of War|Shooters|16|16P+||THQ|
+Far Cry 2|Shooters|16|16P+||Ubisoft|
+Blazing Angels: Squadrons of WWII|Shooters|16|16P+||Ubisoft|
+Blazing Angels 2: Secret Missions of WWII|Shooters|16|16P+||Ubisoft|
+Soldier of Fortune: Payback|Shooters|12|12P||Activision|
+Operation Flashpoint: Dragon Rising|Shooters|4|4P|4,2|Codemasters|Campaign
+Operation Flashpoint: Red River|Shooters|4|4P|4,2|Codemasters|Campaign
+Spec Ops: The Line|Shooters|8|8P|2|2K Games|Separate co-op mode
+Red Faction: Guerrilla|Shooters|16|16P+||THQ|
+Red Faction: Armageddon|Shooters|?|8P||THQ|Player limit unverified
+The Outfit|Shooters|8|8P|2|THQ|Cooperative multiplayer
+Conflict: Denied Ops|Shooters|16|16P+||Eidos|
+007: Quantum of Solace|Shooters|12|12P||Activision|
+Aliens: Colonial Marines|Shooters|12|12P|4,2|SEGA|Campaign
+America's Army: True Soldiers|Shooters|16|16P+||Ubisoft|
+Call of Juarez: Bound in Blood|Shooters|12|12P|2|Ubisoft|Co-op requires verification
+Dark Sector|Shooters|10|10P||D3 Publisher|
+Enemy Territory: Quake Wars|Shooters|16|16P+||Activision|Bots available
+Far Cry Instincts: Predator|Shooters|16|16P+||Ubisoft|
+Homefront|Shooters|16|16P+||THQ|
+Legendary|Shooters|8|8P||Gamecock|
+Monster Madness: Battle for Suburbia|Shooters|16|16P+||SouthPeak|Survival co-op
+Hunted: The Demon's Forge|Shooters|2|2P|2|Bethesda|Co-op campaign
+Condemned 2: Bloodshot|Shooters|8|8P||SEGA|
+Shaun White Snowboarding|Shooters|16|16P+||Ubisoft|
+DiRT 2|Racing|8|8P||Codemasters|
+DiRT 3|Racing|8|8P||Codemasters|
+GRID (2008)|Racing|12|12P||Codemasters|
+Project Gotham Racing 3|Racing|8|8P||Microsoft|
+Project Gotham Racing 4|Racing|8|8P||Microsoft|
+Blur|Racing|20|16P+||Activision|
+Stuntman: Ignition|Racing|8|8P||THQ|
+Fatal Inertia|Racing|8|8P||Koei|
+Baja: Edge of Control|Racing|16|16P+||THQ|
+Forza Motorsport 2|Racing|8|8P||Microsoft|
+Race Pro|Racing|12|12P||Atari|
+MX vs. ATV Untamed|Racing|12|12P||THQ|
+Nail'd|Racing|12|12P||Deep Silver|
+Midnight Club: Los Angeles|Racing|16|16P+||Rockstar|
+F1 2013|Racing|16|16P+||Codemasters|
+MotoGP 07|Racing|16|16P+||THQ|
+Borderlands|Other|4|4P|4,2|2K Games|Campaign
+Borderlands 2|Other|4|4P|4,2|2K Games|Campaign
+Borderlands: The Pre-Sequel|Other|4|4P|4,2|2K Games|Campaign
+Dead Island|Other|4|4P|4,2|Deep Silver|Campaign
+Dead Island: Riptide|Other|4|4P|4,2|Deep Silver|Campaign
+Saints Row|Other|12|12P||THQ|
+Saints Row 2|Other|12|12P|2|THQ|Campaign
+Saints Row: The Third|Other|2|2P|2|THQ|Online pass may be required
+The Lord of the Rings: War in the North|Other|3|3P|3,2|Warner Bros.|Campaign
+Resident Evil 5|Other|4|4P|2|Capcom|Campaign is 2P
+Diablo III|Other|4|4P|4,2|Blizzard|Campaign
+Diablo III: Reaper of Souls|Other|4|4P|4,2|Blizzard|Campaign
 `;
 
-const games = raw.trim().split("\n").map((line,index)=>{
-  const [title,genre,max,band,coop,notes] = line.split("|");
+const games=raw.trim().split("\n").map((line,i)=>{
+  const [title,genre,max,band,coop,company,notes]=line.split("|");
 
   return {
-    id:index+1,
+    id:i+1,
     title,
     genre,
-    max:max==="?"?null:Number(max),
+    max:max==="?"?0:Number(max),
     band,
     coop:coop?coop.split(",").map(Number):[],
+    company,
     notes:notes||""
   };
 });
 
-/* Multiplayer mode classifications */
+const $=id=>document.getElementById(id);
 
-const coopOnly = new Set([
-  "Operation Flashpoint: Dragon Rising",
-  "Operation Flashpoint: Red River",
-  "Hunted: The Demon's Forge",
+let page="all";
+let sorting="az";
+let coopFilter="all";
+let showCovers=false;
+
+const coopOnly=new Set([
   "Borderlands",
   "Borderlands 2",
   "Borderlands: The Pre-Sequel",
   "Dead Island",
   "Dead Island: Riptide",
-  "The Lord of the Rings: War in the North",
+  "Operation Flashpoint: Dragon Rising",
+  "Operation Flashpoint: Red River",
+  "Hunted: The Demon's Forge",
+  "Splinter Cell: Conviction",
   "Resident Evil 5",
   "Diablo III",
   "Diablo III: Reaper of Souls",
-  "Splinter Cell: Conviction"
+  "The Lord of the Rings: War in the North",
+  "Saints Row: The Third"
 ]);
 
-const specialCoop = {
+const extraCoop={
   "Gears of War 2":5,
   "Gears of War 3":5,
   "Gears of War: Judgment":5,
@@ -460,98 +584,142 @@ const specialCoop = {
 };
 
 games.forEach(g=>{
-  g.coopMax = specialCoop[g.title] ||
-              Math.max(0,...g.coop);
+  g.coopMax=extraCoop[g.title]||
+    Math.max(0,...g.coop);
 
-  g.versus = !coopOnly.has(g.title);
-  g.versusMax = g.versus ? (g.max||0) : 0;
+  g.versusMax=coopOnly.has(g.title)?0:g.max;
 
   if(g.title==="Red Faction: Armageddon"){
     g.versusMax=0;
   }
 
-  g.uncertain = !g.max ||
-    /verify|unverified|online|pass|DLC|updates|vary|disc/i
-    .test(g.notes);
+  if(g.title==="Halo Wars"){
+    g.versusMax=6;
+  }
 });
-
-/* Interface state */
-
-let page="all";
-let coopFilter="all";
-
-const $=id=>document.getElementById(id);
-const container=$("games");
 
 $("total").textContent=games.length;
 
+function slug(title){
+  return title.toLowerCase()
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g,"")
+    .replace(/[^a-z0-9]+/g,"-")
+    .replace(/^-|-$/g,"");
+}
+
+function typeOf(g){
+  if(g.genre==="Racing")return "Racing";
+  if(g.title==="Halo Wars")return "Strategy";
+  if(g.title==="Shaun White Snowboarding")return "Sports";
+  if(g.genre==="Other")return "Adventure / Co-op";
+  return "Shooter / Action";
+}
+
+function modeOf(g){
+  if(g.coopMax>=2 && g.versusMax>=2)
+    return "Co-op and Versus";
+
+  if(g.coopMax>=2)return "Co-op";
+
+  if(g.versusMax>=2)return "Adversarial";
+
+  return "Unverified";
+}
+
 function createCard(g,extra=""){
   const card=document.createElement("article");
-  card.className="game";
+  card.className="card";
 
   const tags=[
-    `<span class="tag">${g.band} · ${g.max||"?"} players</span>`,
+    `<span class="tag">${g.band}</span>`,
+    `<span class="tag">${g.max||"?"} Players</span>`,
     ...g.coop.map(n=>
       `<span class="tag coop">${n}P Co-op</span>`
     ),
     g.coopMax>4
-      ? `<span class="tag coop">${g.coopMax}P special co-op</span>`
+      ? `<span class="tag coop">${g.coopMax}P Special Co-op</span>`
       : "",
-    g.versus
+    g.versusMax>=2
       ? `<span class="tag">Versus</span>`
-      : "",
-    g.uncertain
-      ? `<span class="tag warn">Check</span>`
       : ""
   ].join("");
 
   card.innerHTML=`
-    <small class="muted">#${g.id} · ${g.genre}</small>
+    <div class="cover" hidden>
+      <span class="cover-title"></span>
+      <img hidden loading="lazy">
+    </div>
+    <small></small>
     <h3></h3>
     <div>${tags}</div>
-    <p></p>
+    <p class="notes"></p>
     <p class="extra"></p>
   `;
 
+  card.querySelector("small").textContent=
+    g.genre+" | "+g.company;
+
   card.querySelector("h3").textContent=g.title;
-  card.querySelector("p").textContent=
-    g.notes||"Reported maximum multiplayer capacity";
+
+  card.querySelector(".notes").textContent=
+    g.notes||"Xbox 360 multiplayer";
+
   card.querySelector(".extra").textContent=extra;
+
+  const cover=card.querySelector(".cover");
+  cover.hidden=!showCovers;
+
+  if(showCovers){
+    cover.querySelector(".cover-title").textContent=g.title;
+
+    const image=cover.querySelector("img");
+
+    image.alt=g.title+" cover";
+    image.onload=()=>{image.hidden=false};
+    image.onerror=()=>{image.hidden=true};
+
+    image.src="covers/"+slug(g.title)+".jpg";
+  }
 
   return card;
 }
 
 function render(){
-  let results=[...games];
+  let list=[...games];
 
-  const search=$("search").value.trim().toLowerCase();
-  const category=$("category").value;
-  const genre=$("genre").value;
+  if(page!=="planner"){
+    const search=$("search").value.trim().toLowerCase();
 
-  results=results.filter(g=>{
-    if(search && !(g.title+" "+g.notes+" "+g.genre)
-      .toLowerCase().includes(search)) return false;
+    list=list.filter(g=>{
+      if(search &&
+        !(g.title+" "+g.company+" "+g.genre+" "+g.notes)
+        .toLowerCase().includes(search))return false;
 
-    if(category!=="all" && g.band!==category) return false;
-    if(genre!=="all" && g.genre!==genre) return false;
+      if($("capacity").value!=="all" &&
+         g.band!==$("capacity").value)return false;
 
-    if(coopFilter!=="all" &&
-       !g.coop.includes(Number(coopFilter))) return false;
+      if($("genre").value!=="all" &&
+         g.genre!==$("genre").value)return false;
 
-    return true;
-  });
+      if(coopFilter!=="all" &&
+         !g.coop.includes(Number(coopFilter)))return false;
+
+      return true;
+    });
+  }
 
   if(page==="coop"){
-    results=results.filter(g=>g.coopMax>=2);
+    list=list.filter(g=>g.coopMax>=2);
   }
 
   if(page==="versus"){
-    results=results.filter(g=>g.versusMax>=2);
+    list=list.filter(g=>g.versusMax>=2);
   }
 
   let people=10;
   let style="any";
-  let arrangement="together";
+  let session="together";
 
   if(page==="planner"){
     people=Math.max(2,Math.min(22,
@@ -559,181 +727,215 @@ function render(){
     ));
 
     style=$("style").value;
-    arrangement=$("arrangement").value;
-    const preferred=$("planGenre").value;
+    session=$("session").value;
 
-    results=results.filter(g=>{
-      if(preferred!=="all" && g.genre!==preferred)
-        return false;
+    const genre=$("planGenre").value;
+
+    list=list.filter(g=>{
+      if(genre!=="all" && g.genre!==genre)return false;
 
       const capacity=
-        style==="coop" ? g.coopMax :
-        style==="versus" ? g.versusMax :
+        style==="coop"?g.coopMax:
+        style==="versus"?g.versusMax:
         Math.max(g.coopMax,g.versusMax);
 
-      if(capacity<2) return false;
+      if(capacity<2)return false;
 
-      if(arrangement==="together" && capacity<people)
+      if(session==="together" && capacity<people)
         return false;
 
       return true;
     });
 
-    results.sort((a,b)=>{
-      const capacity=g=>
-        style==="coop" ? g.coopMax :
-        style==="versus" ? g.versusMax :
-        Math.max(g.coopMax,g.versusMax);
-
-      return capacity(b)-capacity(a);
-    });
-
     $("advice").textContent=
-      arrangement==="together"
-      ? `Showing games with a reported ${style} mode
-         capable of accommodating ${people} players
-         in one session.`
+      session==="together"
+      ? `Showing games with a reported multiplayer mode
+         for all ${people} players.`
       : `Showing games suitable for smaller groups
          from your ${people} attendees.`;
   }
 
-  if(page==="players"){
-    const order=[
-      "16P+","12P","10P","8P",
-      "6P","4P","3P","2P"
-    ];
+  function groupKey(g){
+    switch(sorting){
+      case "players":return g.band;
+      case "company":return g.company;
+      case "genre":return g.genre;
+      case "type":return typeOf(g);
+      case "mode":return modeOf(g);
+      default:return "";
+    }
+  }
 
-    results.sort((a,b)=>
-      order.indexOf(a.band)-order.indexOf(b.band)
+  const playerOrder=[
+    "16P+","12P","10P","8P",
+    "6P","4P","3P","2P"
+  ];
+
+  if(page==="planner"){
+    list.sort((a,b)=>{
+      const cap=g=>
+        style==="coop"?g.coopMax:
+        style==="versus"?g.versusMax:
+        Math.max(g.coopMax,g.versusMax);
+
+      return cap(b)-cap(a)||
+        a.title.localeCompare(b.title);
+    });
+  }
+  else if(page==="players" || sorting==="players"){
+    list.sort((a,b)=>
+      playerOrder.indexOf(a.band)-
+      playerOrder.indexOf(b.band)||
+      a.title.localeCompare(b.title)
+    );
+  }
+  else if(sorting==="az"){
+    list.sort((a,b)=>a.title.localeCompare(b.title));
+  }
+  else {
+    list.sort((a,b)=>
+      groupKey(a).localeCompare(groupKey(b))||
+      a.title.localeCompare(b.title)
     );
   }
 
-  container.replaceChildren();
-
   $("count").textContent=
-    `${results.length} matching games of ${games.length}`;
+    `${list.length} games found`;
 
-  if(!results.length){
-    const message=document.createElement("p");
-    message.textContent=
-      "No matching games. Try changing your filters.";
-    container.append(message);
+  const output=$("games");
+  output.replaceChildren();
+
+  if(!list.length){
+    const p=document.createElement("p");
+    p.textContent="No matching games. Try another filter.";
+    output.append(p);
     return;
   }
 
-  let previousBand="";
+  let lastGroup="";
 
-  results.forEach(g=>{
-    if(page==="players" && g.band!==previousBand){
-      previousBand=g.band;
+  list.forEach(g=>{
+    let group="";
+
+    if(page!=="planner"){
+      if(page==="players" || sorting==="players"){
+        group=g.band;
+      }
+      else if(sorting!=="az"){
+        group=groupKey(g);
+      }
+    }
+
+    if(group && group!==lastGroup){
+      lastGroup=group;
 
       const heading=document.createElement("h2");
       heading.className="group";
+      heading.textContent=group;
 
-      const count=results.filter(x=>x.band===g.band).length;
-      heading.textContent=`${g.band} · ${count} games`;
-
-      container.append(heading);
+      output.append(heading);
     }
 
     let extra="";
 
-    if(page==="planner" && arrangement==="split"){
-      const capacity=
-        style==="coop" ? g.coopMax :
-        style==="versus" ? g.versusMax :
+    if(page==="planner" && session==="split"){
+      const cap=
+        style==="coop"?g.coopMax:
+        style==="versus"?g.versusMax:
         Math.max(g.coopMax,g.versusMax);
 
-      const groups=Math.ceil(people/capacity);
+      const groups=Math.ceil(people/cap);
 
-      extra=`Up to ${capacity} per session.
-      Approximately ${groups} group(s) for ${people} people.`;
+      extra=`Up to ${cap} players per session.
+      Approximately ${groups} groups needed.`;
     }
 
-    container.append(createCard(g,extra));
+    output.append(createCard(g,extra));
   });
 }
 
-function switchPage(newPage){
-  page=newPage;
+function changePage(value){
+  page=value;
 
-  document.querySelectorAll("[data-page]").forEach(btn=>{
-    btn.classList.toggle(
-      "active",
-      btn.dataset.page===page
-    );
+  document.querySelectorAll("[data-page]").forEach(b=>{
+    b.classList.toggle("active",b.dataset.page===page);
   });
 
   $("planner").hidden=page!=="planner";
-  $("browse").hidden=page==="planner";
-
-  const headings={
-    all:"All 85 Games",
-    players:"Games by Player Count",
-    planner:"LAN Party Planner",
-    coop:"Cooperative Games",
-    versus:"Adversarial / Versus Games"
-  };
-
-  $("heading").textContent=headings[page];
+  $("filters").hidden=page==="planner";
 
   render();
 }
 
-/* Event listeners */
-
-document.querySelectorAll("[data-page]").forEach(btn=>{
-  btn.addEventListener("click",()=>{
-    switchPage(btn.dataset.page);
+document.querySelectorAll("[data-page]").forEach(b=>{
+  b.addEventListener("click",()=>{
+    changePage(b.dataset.page);
   });
 });
 
-document.querySelectorAll("[data-coop]").forEach(btn=>{
-  btn.addEventListener("click",()=>{
-    coopFilter=btn.dataset.coop;
+document.querySelectorAll("[data-sort]").forEach(b=>{
+  b.addEventListener("click",()=>{
+    sorting=b.dataset.sort;
 
-    document.querySelectorAll("[data-coop]").forEach(b=>{
-      b.classList.toggle("active",b===btn);
+    document.querySelectorAll("[data-sort]").forEach(x=>{
+      x.classList.toggle("active",x===b);
     });
 
     render();
   });
 });
 
-["search","category","genre"].forEach(id=>{
+document.querySelectorAll("[data-coop]").forEach(b=>{
+  b.addEventListener("click",()=>{
+    coopFilter=b.dataset.coop;
+
+    document.querySelectorAll("[data-coop]").forEach(x=>{
+      x.classList.toggle("active",x===b);
+    });
+
+    render();
+  });
+});
+
+["search","capacity","genre"].forEach(id=>{
   $(id).addEventListener("input",render);
 });
 
-["people","style","arrangement","planGenre"].forEach(id=>{
+["people","style","session","planGenre"].forEach(id=>{
   $(id).addEventListener("input",render);
+});
+
+$("showCovers").addEventListener("change",e=>{
+  showCovers=e.target.checked;
+  render();
 });
 
 $("reset").addEventListener("click",()=>{
   $("search").value="";
-  $("category").value="all";
+  $("capacity").value="all";
   $("genre").value="all";
   $("people").value=10;
   $("style").value="any";
-  $("arrangement").value="together";
+  $("session").value="together";
   $("planGenre").value="all";
 
+  sorting="az";
   coopFilter="all";
 
+  document.querySelectorAll("[data-sort]").forEach(b=>{
+    b.classList.toggle("active",b.dataset.sort==="az");
+  });
+
   document.querySelectorAll("[data-coop]").forEach(b=>{
-    b.classList.toggle(
-      "active",
-      b.dataset.coop==="all"
-    );
+    b.classList.toggle("active",b.dataset.coop==="all");
   });
 
   render();
 });
 
-$("print").addEventListener("click",()=>{
-  window.print();
-});
+$("print").addEventListener("click",()=>window.print());
 
-switchPage("all");
+changePage("all");
 </script>
 
 </body>
