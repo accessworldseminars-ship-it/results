@@ -16,9 +16,7 @@
   --muted: #b9c8dc;
   --border: #40536d;
 }
-
 * { box-sizing: border-box; }
-
 body {
   margin: 0 auto;
   padding: 20px;
@@ -28,20 +26,16 @@ body {
   color: var(--text);
   line-height: 1.5;
 }
-
 h1 { margin-bottom: 4px; }
 h2 { color: var(--accent); }
-h3 { color: #fff; }
-
-p, small { color: var(--muted); }
-
+h3 { color: white; }
+p { color: var(--muted); }
 nav {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   margin: 20px 0;
 }
-
 button, .nav {
   background: var(--card2);
   color: white;
@@ -52,52 +46,43 @@ button, .nav {
   font-size: 14px;
   text-decoration: none;
 }
-
 button:hover, .nav:hover {
   background: #315879;
   border-color: var(--accent);
 }
-
 button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
   outline: 3px solid var(--accent);
 }
-
 section {
   background: var(--card);
   padding: 20px;
   margin: 16px 0;
   border-radius: 12px;
 }
-
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 12px;
 }
-
 .card {
   background: #23334b;
   padding: 16px;
   border-radius: 10px;
 }
-
 label {
   display: block;
   margin: 12px 0;
 }
-
 input[type="checkbox"],
 input[type="radio"] {
   margin-right: 9px;
   accent-color: var(--accent);
 }
-
 input[type="text"],
-select,
-textarea {
+select, textarea {
   width: 100%;
   background: #0e1929;
   color: white;
@@ -106,77 +91,50 @@ textarea {
   padding: 10px;
   font: inherit;
 }
-
 textarea {
   min-height: 140px;
   resize: vertical;
 }
-
 .copy-button {
   background: #166534;
   border-color: #22c55e;
   font-weight: bold;
 }
-
-.copy-button:hover {
-  background: #15803d;
-}
-
+.copy-button:hover { background: #15803d; }
 .notice {
   background: #3b3429;
   border-left: 4px solid #ffcb73;
   padding: 12px;
   border-radius: 6px;
 }
-
 details {
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 13px;
   margin: 10px 0;
 }
-
 summary {
   cursor: pointer;
   font-weight: bold;
   color: var(--accent);
 }
-
 #status {
   color: var(--green);
   font-weight: bold;
   min-height: 24px;
 }
-
 .check-item {
   display: block;
   padding: 8px;
   border-bottom: 1px solid var(--border);
 }
-
-.check-item:has(input:checked) {
-  opacity: 0.6;
-  text-decoration: line-through;
-}
-
-.muted {
-  font-size: 0.9rem;
-  color: var(--muted);
-}
-
-[hidden] {
-  display: none !important;
-}
-
-footer {
-  padding: 20px 0;
-  font-size: 13px;
-}
-
-@media(max-width: 600px) {
+.muted { font-size: .9rem; color: var(--muted); }
+[hidden] { display: none !important; }
+li { margin: 8px 0; }
+footer { padding: 20px 0; font-size: 13px; }
+@media(max-width:600px) {
   body { padding: 10px; }
   section { padding: 14px; }
-  button { margin: 3px 0; }
 }
 </style>
 </head>
@@ -184,9 +142,8 @@ footer {
 <body>
 
 <header>
-<h1>RIGHLANDS WATCH HOUSE</h1>
+<h1>RICHLANDS WATCH HOUSE</h1>
 <p>Custody Preparation and Operational Reference</p>
-
 <div class="notice">
 <strong>Operational reminder:</strong>
 This page is a drafting and checklist aid.
@@ -199,6 +156,7 @@ into a publicly hosted website.
 
 <nav>
 <a class="nav" href="#custody">Custody Arrivals</a>
+<a class="nav" href="#release">Bail Release Questions</a>
 <a class="nav" href="#search">Search Generator</a>
 <a class="nav" href="#bail">Bail Denied</a>
 <a class="nav" href="#section16aa">Section 16AA</a>
@@ -213,12 +171,40 @@ into a publicly hosted website.
 
 <section id="custody">
 <h2>Custody Arrival Checklist</h2>
-
 <div id="arrivalChecklist"></div>
-
-<button type="button" onclick="resetChecklist('arrivalChecklist')">
+<button type="button"
+onclick="resetChecklist('arrivalChecklist')">
 Reset Custody Checklist
 </button>
+</section>
+
+<!-- BAIL RELEASE HEALTH QUESTIONS -->
+
+<section id="release">
+<h2>Bail Release Health Questions</h2>
+
+<div class="card">
+<h3>QPRIME Questions to Ask</h3>
+<p><strong>2, 10, 11, 13, 15 and 16</strong></p>
+<p>
+Questions 10 and 11 are combined into one verbal question.
+These numbers refer to your supplied 16-question list.
+</p>
+</div>
+
+<h3>Five Questions</h3>
+<ol id="releaseQuestions"></ol>
+
+<button type="button" class="copy-button"
+onclick="copyReleaseQuestions()">
+Copy All 5 Questions
+</button>
+
+<p class="muted">
+This is a supplementary quick-reference list.
+Complete all mandatory QPRIME health screening required
+under current QPS procedures.
+</p>
 </section>
 
 <!-- SEARCH GENERATOR -->
@@ -226,13 +212,9 @@ Reset Custody Checklist
 <section id="search">
 <h2>Search Detention Log Generator</h2>
 
-<p>
-Select the search type, enter the officer's registration number
-and generate the detention log entry.
-</p>
+<p>Select search type and enter officer rego.</p>
 
 <div class="grid">
-
 <div>
 <label for="searchType">Search Type</label>
 <select id="searchType">
@@ -245,15 +227,14 @@ and generate the detention log entry.
 
 <div>
 <label for="officerRego">Officer Rego Number</label>
-<input type="text" id="officerRego" placeholder="Enter rego number">
+<input type="text" id="officerRego"
+placeholder="Enter rego number">
 </div>
 
 <div>
 <label for="secondRego">Second Officer Rego</label>
-<input type="text" id="secondRego" disabled
-placeholder="Only if second officer selected">
+<input type="text" id="secondRego" disabled>
 </div>
-
 </div>
 
 <label>
@@ -263,7 +244,6 @@ Second officer present
 
 <div id="secondOfficerFields" hidden>
 <label for="secondReason">Reason for second officer</label>
-
 <select id="secondReason">
 <option value="">Select reason</option>
 <option>Violent behaviour</option>
@@ -282,8 +262,7 @@ Items located during search
 <label for="itemsDescription">
 Items located and action taken
 </label>
-<textarea id="itemsDescription"
-placeholder="Describe actual items located"></textarea>
+<textarea id="itemsDescription"></textarea>
 </div>
 
 <p class="muted">
@@ -297,8 +276,7 @@ Generate Search Entry
 </button>
 
 <h3>Generated Search Entry</h3>
-
-<textarea id="searchOutput" aria-label="Generated search entry"></textarea>
+<textarea id="searchOutput"></textarea>
 
 <button type="button" class="copy-button"
 onclick="copyField('searchOutput')">
@@ -312,7 +290,7 @@ Copy Search Entry
 <h2>Watchhouse Keeper - Bail Denied</h2>
 
 <p>
-This section records the Watchhouse Keeper's bail decision,
+This records the Watchhouse Keeper's bail decision,
 not the arresting officer's bail objection.
 </p>
 
@@ -320,52 +298,39 @@ not the arresting officer's bail objection.
 
 <div class="card">
 <h3>Reasons for Refusing Bail</h3>
-
 <div id="bailGrounds"></div>
 
 <h3>Additional Legal Considerations</h3>
-
 <label>
 <input type="checkbox" id="showCause">
 Show cause provisions applicable
 </label>
-
 <label>
 <input type="checkbox" id="section16aaCheck">
 Section 16AA applicable
 </label>
-
 </div>
 
 <div class="card">
 <h3>Entry Type</h3>
 
 <label>
-<input type="radio" name="bailMode" value="generic" checked>
+<input type="radio" name="bailMode"
+value="generic" checked>
 Generic
 </label>
 
 <label>
-<input type="radio" name="bailMode" value="personalised">
+<input type="radio" name="bailMode"
+value="personalised">
 Personalised
 </label>
 
 <div id="personalisedFields" hidden>
-
-<label for="additionalBail">
-Additional wording
-</label>
-
+<label for="additionalBail">Additional wording</label>
 <textarea id="additionalBail"
-placeholder="Enter your own case-specific information"></textarea>
-
+placeholder="Enter case-specific information"></textarea>
 </div>
-
-<p class="muted">
-Generic uses selected grounds.
-Personalised allows additional free-text information.
-</p>
-
 </div>
 
 </div>
@@ -375,8 +340,7 @@ Generate Bail Denied Entry
 </button>
 
 <h3>Generated Bail Entry</h3>
-
-<textarea id="bailOutput" aria-label="Generated bail entry"></textarea>
+<textarea id="bailOutput"></textarea>
 
 <button type="button" class="copy-button"
 onclick="copyField('bailOutput')">
@@ -396,13 +360,12 @@ Acknowledged Understanding
 </button>
 
 <h3>Bail Checklist</h3>
-
 <div id="bailChecklist"></div>
 
-<button type="button" onclick="resetChecklist('bailChecklist')">
+<button type="button"
+onclick="resetChecklist('bailChecklist')">
 Reset Bail Checklist
 </button>
-
 </section>
 
 <!-- SECTION 16AA -->
@@ -447,19 +410,16 @@ style="color:#77d6ff">
 Queensland Bail Act 1980 - Current Legislation
 </a>
 </p>
-
 </section>
 
 <!-- WARRANTS -->
 
 <section id="warrants">
 <h2>Warrant Reference</h2>
-
 <p class="muted">
-Reference material adapted from the supplied procedures.
-Verify current Richlands requirements before use.
+Adapted from supplied procedures.
+Verify current Richlands requirements.
 </p>
-
 <div id="warrantReference"></div>
 </section>
 
@@ -467,10 +427,9 @@ Verify current Richlands requirements before use.
 
 <section id="shift">
 <h2>Shift Supervisor Checklist</h2>
-
 <div id="shiftChecklist"></div>
-
-<button type="button" onclick="resetChecklist('shiftChecklist')">
+<button type="button"
+onclick="resetChecklist('shiftChecklist')">
 Reset Shift Checklist
 </button>
 </section>
@@ -479,7 +438,6 @@ Reset Shift Checklist
 
 <section id="court">
 <h2>Court and Release</h2>
-
 <div id="courtReference"></div>
 </section>
 
@@ -493,7 +451,7 @@ Checklist selections reset when the page is reloaded.
 
 <script>
 
-/* STATUS AND CLIPBOARD */
+/* CLIPBOARD */
 
 function setStatus(message) {
   document.getElementById("status").textContent = message;
@@ -525,6 +483,32 @@ async function copyText(text) {
 
 function copyField(id) {
   copyText(document.getElementById(id).value);
+}
+
+/* BAIL RELEASE QUESTIONS */
+
+const releaseQuestions = [
+  "Do you have any illness or injury?",
+  "Have you consumed any alcohol or taken any drugs (prescription or non-prescription) in the last 24 hours?",
+  "Are you currently or have you been treated for a mental health problem?",
+  "Have you ever attempted suicide or self harm?",
+  "Have you thought of suicide or self harm now or in the past 3 months?"
+];
+
+releaseQuestions.forEach(question => {
+  const li = document.createElement("li");
+  li.textContent = question;
+  document.getElementById("releaseQuestions").appendChild(li);
+});
+
+function copyReleaseQuestions() {
+  const text =
+    "BAIL RELEASE HEALTH QUESTIONS\n" +
+    "Original QPRIME questions: 2, 10, 11, 13, 15 and 16\n" +
+    "Questions 10 and 11 combined verbally.\n\n" +
+    releaseQuestions.map((q, i) => `${i + 1}. ${q}`).join("\n");
+
+  copyText(text);
 }
 
 /* CHECKLISTS */
@@ -569,7 +553,6 @@ const checklistData = {
     "Physical whiteboards checked",
     "Cell allocations and prisoner movements checked"
   ]
-
 };
 
 function renderChecklists() {
@@ -585,7 +568,6 @@ function renderChecklists() {
 
       label.appendChild(checkbox);
       label.appendChild(document.createTextNode(item));
-
       container.appendChild(label);
     });
   });
@@ -594,21 +576,19 @@ function renderChecklists() {
 function resetChecklist(id) {
   document.querySelectorAll(
     "#" + id + ' input[type="checkbox"]'
-  ).forEach(checkbox => checkbox.checked = false);
+  ).forEach(cb => cb.checked = false);
 }
 
 renderChecklists();
 
 /* SEARCH GENERATOR */
 
-const searchType = document.getElementById("searchType");
 const secondOfficer = document.getElementById("secondOfficer");
 const itemsLocated = document.getElementById("itemsLocated");
 
 secondOfficer.addEventListener("change", () => {
   document.getElementById("secondOfficerFields").hidden =
     !secondOfficer.checked;
-
   document.getElementById("secondRego").disabled =
     !secondOfficer.checked;
 });
@@ -619,38 +599,35 @@ itemsLocated.addEventListener("change", () => {
 });
 
 const searchTypes = {
-
   pat: {
     title: "PAT DOWN SEARCH",
     location: "Richlands Watch House, charge counter",
     method: "pat down search only"
   },
-
   strip: {
     title: "STRIP SEARCH",
     location: "Richlands Watch House, search cell",
     method: "all clothing removed in halves with dignity"
   },
-
   browns: {
     title: "CHANGED TO BROWNS",
     location: "Richlands Watch House, search cell",
     method: "all clothing removed in halves with dignity and changed to browns"
   },
-
   smock: {
     title: "SUICIDAL - CHANGED TO SMOCK",
     location: "Richlands Watch House, search cell",
     method: "all clothing removed and person changed to smock"
   }
-
 };
 
 function generateSearch() {
+  const type = searchTypes[
+    document.getElementById("searchType").value
+  ];
 
-  const type = searchTypes[searchType.value];
-
-  const rego = document.getElementById("officerRego").value.trim();
+  const rego =
+    document.getElementById("officerRego").value.trim();
 
   const secondRego =
     document.getElementById("secondRego").value.trim();
@@ -690,10 +667,7 @@ Reason more than one officer present: ${secondReason}.`;
   }
 
   document.getElementById("searchOutput").value = text;
-
-  setStatus(
-    "Search entry generated. Verify the actual details before copying."
-  );
+  setStatus("Search entry generated. Verify actual details before copying.");
 }
 
 /* BAIL DENIED GENERATOR */
@@ -709,26 +683,20 @@ const bailGrounds = [
   "Risk - Previous failure to appear"
 ];
 
-const bailGroundsContainer =
-  document.getElementById("bailGrounds");
-
 bailGrounds.forEach(ground => {
   const label = document.createElement("label");
-
   const checkbox = document.createElement("input");
+
   checkbox.type = "checkbox";
   checkbox.value = ground;
 
   label.appendChild(checkbox);
   label.appendChild(document.createTextNode(ground));
 
-  bailGroundsContainer.appendChild(label);
+  document.getElementById("bailGrounds").appendChild(label);
 });
 
-document.querySelectorAll(
-  'input[name="bailMode"]'
-).forEach(radio => {
-
+document.querySelectorAll('input[name="bailMode"]').forEach(radio => {
   radio.addEventListener("change", () => {
     const personalised = document.querySelector(
       'input[name="bailMode"]:checked'
@@ -737,11 +705,9 @@ document.querySelectorAll(
     document.getElementById("personalisedFields").hidden =
       !personalised;
   });
-
 });
 
 function generateBail() {
-
   const selected = Array.from(
     document.querySelectorAll("#bailGrounds input:checked")
   ).map(input => input.value);
@@ -762,7 +728,7 @@ function generateBail() {
 
 Grounds for refusal of bail:
 
-${selected.map(ground => "REASON: " + ground).join("\n\n")}`;
+${selected.map(g => "REASON: " + g).join("\n\n")}`;
 
   if (document.getElementById("showCause").checked) {
     text += `
@@ -790,73 +756,51 @@ ${additional}`;
 DECISION: Bail denied.`;
 
   document.getElementById("bailOutput").value = text;
-
-  setStatus(
-    "Bail entry generated. Check the applicable legal test and findings."
-  );
+  setStatus("Bail entry generated. Check applicable legal tests and findings.");
 }
 
-/* SECTION 16AA DROPDOWN */
+/* SECTION 16AA REFERENCE */
 
 const section16aaInformation = {
-
   overview: {
     title: "Overview",
-    text:
-      "Section 16AA of the Bail Act 1980 introduces an additional mandatory bail refusal requirement for qualifying adult defendants. It does not apply to every bail application. The relevant charge, circumstances and transitional provisions must be checked."
+    text: "Section 16AA introduces an additional mandatory bail refusal requirement for qualifying adult defendants. It does not apply to every bail application."
   },
-
   application: {
     title: "When Section 16AA Applies",
-    text:
-      "Section 16AA applies where an adult defendant is charged with a prescribed offence allegedly committed while released on bail, unlawfully at large in relation to a previous grant of bail, or after failing to appear before a court following a summons or notice to appear. Check the statutory wording and the alleged offence date."
+    text: "It applies to an adult charged with a prescribed offence allegedly committed while released on bail, unlawfully at large in relation to bail, or after failing to appear following a summons or notice to appear. Check the statutory requirements."
   },
-
   offences: {
     title: "Prescribed Offences",
-    text:
-      "Prescribed offences are identified in Schedule 1 of the Bail Act 1980, including specified attempts, conspiracies and accessory offences. Examples include robbery, burglary, unlawful use of a motor vehicle and certain serious violent or sexual offences. The precise charge must be checked against the current Schedule 1."
+    text: "Check Schedule 1 of the Bail Act 1980, including relevant attempts, conspiracies and accessory offences. Examples include robbery, burglary and unlawful use of a motor vehicle."
   },
-
   confidence: {
     title: "High Degree of Confidence",
-    text:
-      "Where section 16AA applies, bail must be refused unless the defendant satisfies the authorised court or police officer, to a high degree of confidence, that the defendant will not commit a further prescribed offence while released on bail. The assessment must be based on the actual circumstances and relevant evidence."
+    text: "Where section 16AA applies, bail must be refused unless the defendant satisfies the authorised decision-maker to a high degree of confidence that they will not commit a further prescribed offence while released on bail."
   },
-
   showcause: {
     title: "Show Cause Requirements",
-    text:
-      "Section 16(3)(h) provides a related show-cause ground for qualifying prescribed offences. Consider the applicable section 16 show-cause requirements and the separate section 16AA high-degree-of-confidence test. They are distinct statutory considerations."
+    text: "Section 16(3)(h) provides a related show-cause ground. Consider the applicable show-cause provisions separately from the section 16AA high-degree-of-confidence requirement."
   },
-
   assessment: {
     title: "Assessment Considerations",
-    text:
-      "Consider the precise alleged offence, its seriousness, the defendant's relevant history, previous bail compliance, the circumstances of the alleged offending, the evidence available, proposed bail conditions and relevant individual submissions. Consider section 16(2) where applicable. Record the actual basis for the decision rather than relying solely on generic risk categories."
+    text: "Consider the alleged offence, relevant history, previous bail compliance, evidence, proposed bail conditions and individual submissions. Record the actual basis for the decision."
   },
-
   commencement: {
     title: "Commencement and Transitional Provisions",
-    text:
-      "Section 16AA commenced on 30 November 2026. The relevant transitional provisions must be checked, including section 53 of the Bail Act 1980. Confirm the date of the alleged prescribed offence and whether the new provisions apply before relying on section 16AA."
+    text: "Section 16AA commenced on 30 November 2026. Check section 53 transitional provisions and the alleged offence date."
   },
-
   recording: {
     title: "What to Record in QPRIME",
-    text:
-      "Record the exact prescribed charge, alleged offence date, relevant bail or failure-to-appear circumstances, evidence and submissions considered, applicable statutory tests, the actual high-degree-of-confidence finding and reasons for the decision. Use the personalised bail entry to add case-specific findings."
+    text: "Record the charge, alleged offence date, relevant bail or failure-to-appear circumstances, evidence, submissions, applicable legal tests, findings and reasons."
   }
-
 };
 
-const sectionMenu =
-  document.getElementById("section16aaMenu");
-
 function updateSection16aa() {
+  const value =
+    document.getElementById("section16aaMenu").value;
 
-  const selected =
-    section16aaInformation[sectionMenu.value];
+  const selected = section16aaInformation[value];
 
   document.getElementById("section16aaTitle").textContent =
     selected.title;
@@ -865,128 +809,82 @@ function updateSection16aa() {
     selected.text;
 }
 
-sectionMenu.addEventListener("change", updateSection16aa);
+document.getElementById("section16aaMenu")
+  .addEventListener("change", updateSection16aa);
+
 updateSection16aa();
 
 /* WARRANT REFERENCE */
 
 const warrants = [
-
   {
     title: "PPRA Fail to Appear Warrant",
-    text:
-      "Request CFC warrant. Create fresh warrant occurrence through PIR where required. Link to custody report. Complete QP0666 and obtain relevant substantive charge documentation. Execute and endorse warrant. Complete the QPRIME warrant task. Verify current local documentation requirements."
+    text: "Request CFC warrant. Create fresh occurrence and complete QP0666 where required. Link custody report, obtain substantive charge documentation, execute and endorse warrant, and complete QPRIME task."
   },
-
   {
     title: "Bail Act Fail to Appear Warrant",
-    text:
-      "Request CFC warrant. Create fresh Bail Act breach/fail-to-appear occurrence where required. Link custody report. Check section 33(1) charge requirements, substantive charges, fresh charge lists, QP9 documents and histories. Execute and endorse warrant. Complete the QPRIME task."
+    text: "Request CFC warrant. Create fresh occurrence and check section 33(1) charge requirements. Check substantive and fresh charge documentation, execute and endorse warrant, and complete QPRIME task."
   },
-
   {
     title: "Return to Prison Warrant",
-    text:
-      "Request CFC warrant. Link relevant warrant occurrence to custody report. Execute and endorse warrant. Check scanning and notification requirements for corrective services. Complete QPRIME task."
+    text: "Request CFC warrant. Link relevant warrant occurrence, execute and endorse warrant, and check scanning and corrective services notification requirements."
   },
-
   {
     title: "PPRA Arrest Warrant",
-    text:
-      "Request CFC warrant. Link original occurrence to custody report. Review the original charge sequencing report and court appearance details. Execute and endorse warrant. Complete QPRIME task."
+    text: "Request CFC warrant. Link original occurrence, review charge sequencing and court appearance details, execute and endorse warrant, and complete QPRIME task."
   },
-
   {
     title: "Warrant in the First Instance",
-    text:
-      "Request CFC warrant. Create fresh occurrence where required. Link custody report. Check the relevant complaint and bench charge sheet requirements. Execute and endorse warrant. Complete QPRIME task."
+    text: "Request CFC warrant. Check fresh occurrence, complaint and bench charge sheet requirements. Execute and endorse warrant and complete QPRIME task."
   },
-
   {
     title: "Bench / Higher Court Warrant",
-    text:
-      "Request CFC warrant. Seek Charge Sergeant advice regarding the relevant court and documentation. Check custody report linkage, required charge documentation, warrant endorsement and QPRIME task completion."
+    text: "Request CFC warrant. Seek Charge Sergeant advice regarding court-specific paperwork. Check custody report linkage, warrant endorsement and task completion."
   }
-
 ];
 
-function renderWarrants() {
+function renderReference(containerId, entries) {
+  const container = document.getElementById(containerId);
 
-  const container =
-    document.getElementById("warrantReference");
-
-  warrants.forEach(warrant => {
-
+  entries.forEach(entry => {
     const details = document.createElement("details");
     const summary = document.createElement("summary");
     const paragraph = document.createElement("p");
 
-    summary.textContent = warrant.title;
-    paragraph.textContent = warrant.text;
+    summary.textContent = entry.title;
+    paragraph.textContent = entry.text;
 
     details.appendChild(summary);
     details.appendChild(paragraph);
-
     container.appendChild(details);
   });
 }
 
-renderWarrants();
+renderReference("warrantReference", warrants);
 
 /* COURT REFERENCE */
 
 const courtProcedures = [
-
   {
     title: "Court Liaison / Custody Arrivals",
-    text:
-      "Check court list, identity, current charges, classification, alerts and cell allocation. Reconcile QPRIME and physical whiteboards. Obtain paperwork on arrival and record solicitor and court attendance details."
+    text: "Check court list, identity, current charges, classification, alerts and cell allocation. Reconcile QPRIME and physical whiteboards. Obtain paperwork and record solicitor and court attendance details."
   },
-
   {
     title: "Children Court",
-    text:
-      "Confirm the next court date and applicable youth justice, bail, custody and transport requirements. Check current instructions before making arrangements."
+    text: "Confirm next court date and applicable youth justice, bail, custody and transport requirements."
   },
-
   {
     title: "Court Results and Release",
-    text:
-      "Record the court outcome in the detention log. Check release conditions, relevant documentation, warrant status and required filing procedures."
+    text: "Record court outcome in detention log. Check release conditions, relevant documentation, warrant status and filing."
   },
-
   {
     title: "Prisoner Movements",
-    text:
-      "Check current prisoner movement requirements, destinations, documentation and local operational instructions."
+    text: "Check current prisoner movement requirements, destinations, documentation and local operational instructions."
   }
-
 ];
 
-function renderCourtProcedures() {
-
-  const container =
-    document.getElementById("courtReference");
-
-  courtProcedures.forEach(procedure => {
-
-    const details = document.createElement("details");
-    const summary = document.createElement("summary");
-    const paragraph = document.createElement("p");
-
-    summary.textContent = procedure.title;
-    paragraph.textContent = procedure.text;
-
-    details.appendChild(summary);
-    details.appendChild(paragraph);
-
-    container.appendChild(details);
-  });
-}
-
-renderCourtProcedures();
+renderReference("courtReference", courtProcedures);
 
 </script>
-
 </body>
 </html>
