@@ -16,7 +16,9 @@
   --muted: #b9c8dc;
   --border: #40536d;
 }
+
 * { box-sizing: border-box; }
+
 body {
   margin: 0 auto;
   padding: 20px;
@@ -26,16 +28,19 @@ body {
   color: var(--text);
   line-height: 1.5;
 }
+
 h1 { margin-bottom: 4px; }
 h2 { color: var(--accent); }
 h3 { color: white; }
 p { color: var(--muted); }
+
 nav {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   margin: 20px 0;
 }
+
 button, .nav {
   background: var(--card2);
   color: white;
@@ -46,43 +51,54 @@ button, .nav {
   font-size: 14px;
   text-decoration: none;
 }
+
 button:hover, .nav:hover {
   background: #315879;
   border-color: var(--accent);
 }
+
 button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
   outline: 3px solid var(--accent);
 }
+
 section {
   background: var(--card);
   padding: 20px;
   margin: 16px 0;
   border-radius: 12px;
 }
+
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 12px;
 }
+
 .card {
   background: #23334b;
   padding: 16px;
   border-radius: 10px;
+  margin: 12px 0;
 }
+
 label {
   display: block;
   margin: 12px 0;
 }
+
 input[type="checkbox"],
 input[type="radio"] {
   margin-right: 9px;
   accent-color: var(--accent);
 }
+
 input[type="text"],
-select, textarea {
+input[type="date"],
+select,
+textarea {
   width: 100%;
   background: #0e1929;
   color: white;
@@ -91,47 +107,68 @@ select, textarea {
   padding: 10px;
   font: inherit;
 }
+
 textarea {
-  min-height: 140px;
+  min-height: 130px;
   resize: vertical;
 }
+
 .copy-button {
   background: #166534;
   border-color: #22c55e;
   font-weight: bold;
 }
-.copy-button:hover { background: #15803d; }
+
+.copy-button:hover {
+  background: #15803d;
+}
+
 .notice {
   background: #3b3429;
   border-left: 4px solid #ffcb73;
   padding: 12px;
   border-radius: 6px;
 }
+
 details {
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 13px;
   margin: 10px 0;
 }
+
 summary {
   cursor: pointer;
   font-weight: bold;
   color: var(--accent);
 }
+
 #status {
   color: var(--green);
   font-weight: bold;
   min-height: 24px;
 }
+
 .check-item {
   display: block;
   padding: 8px;
   border-bottom: 1px solid var(--border);
 }
-.muted { font-size: .9rem; color: var(--muted); }
+
+.muted {
+  font-size: .9rem;
+  color: var(--muted);
+}
+
 [hidden] { display: none !important; }
+
 li { margin: 8px 0; }
-footer { padding: 20px 0; font-size: 13px; }
+
+footer {
+  padding: 20px 0;
+  font-size: 13px;
+}
+
 @media(max-width:600px) {
   body { padding: 10px; }
   section { padding: 14px; }
@@ -144,6 +181,7 @@ footer { padding: 20px 0; font-size: 13px; }
 <header>
 <h1>RICHLANDS WATCH HOUSE</h1>
 <p>Custody Preparation and Operational Reference</p>
+
 <div class="notice">
 <strong>Operational reminder:</strong>
 This page is a drafting and checklist aid.
@@ -161,6 +199,7 @@ into a publicly hosted website.
 <a class="nav" href="#bail">Bail Denied</a>
 <a class="nav" href="#section16aa">Section 16AA</a>
 <a class="nav" href="#warrants">Warrants</a>
+<a class="nav" href="#night">Night Shift Emails</a>
 <a class="nav" href="#shift">Shift Supervisor</a>
 <a class="nav" href="#court">Court</a>
 </nav>
@@ -171,7 +210,9 @@ into a publicly hosted website.
 
 <section id="custody">
 <h2>Custody Arrival Checklist</h2>
+
 <div id="arrivalChecklist"></div>
+
 <button type="button"
 onclick="resetChecklist('arrivalChecklist')">
 Reset Custody Checklist
@@ -185,7 +226,9 @@ Reset Custody Checklist
 
 <div class="card">
 <h3>QPRIME Questions to Ask</h3>
+
 <p><strong>2, 10, 11, 13, 15 and 16</strong></p>
+
 <p>
 Questions 10 and 11 are combined into one verbal question.
 These numbers refer to your supplied 16-question list.
@@ -201,8 +244,8 @@ Copy All 5 Questions
 </button>
 
 <p class="muted">
-This is a supplementary quick-reference list.
-Complete all mandatory QPRIME health screening required
+Supplementary quick-reference only.
+Complete all mandatory QPRIME screening required
 under current QPS procedures.
 </p>
 </section>
@@ -215,6 +258,7 @@ under current QPS procedures.
 <p>Select search type and enter officer rego.</p>
 
 <div class="grid">
+
 <div>
 <label for="searchType">Search Type</label>
 <select id="searchType">
@@ -235,6 +279,7 @@ placeholder="Enter rego number">
 <label for="secondRego">Second Officer Rego</label>
 <input type="text" id="secondRego" disabled>
 </div>
+
 </div>
 
 <label>
@@ -244,6 +289,7 @@ Second officer present
 
 <div id="secondOfficerFields" hidden>
 <label for="secondReason">Reason for second officer</label>
+
 <select id="secondReason">
 <option value="">Select reason</option>
 <option>Violent behaviour</option>
@@ -276,6 +322,7 @@ Generate Search Entry
 </button>
 
 <h3>Generated Search Entry</h3>
+
 <textarea id="searchOutput"></textarea>
 
 <button type="button" class="copy-button"
@@ -301,10 +348,12 @@ not the arresting officer's bail objection.
 <div id="bailGrounds"></div>
 
 <h3>Additional Legal Considerations</h3>
+
 <label>
 <input type="checkbox" id="showCause">
 Show cause provisions applicable
 </label>
+
 <label>
 <input type="checkbox" id="section16aaCheck">
 Section 16AA applicable
@@ -398,7 +447,7 @@ Select Section 16AA Information
 <option value="recording">What to Record in QPRIME</option>
 </select>
 
-<div class="card" style="margin-top:15px">
+<div class="card">
 <h3 id="section16aaTitle"></h3>
 <p id="section16aaDescription"></p>
 </div>
@@ -423,11 +472,47 @@ Verify current Richlands requirements.
 <div id="warrantReference"></div>
 </section>
 
+<!-- NIGHT SHIFT EMAILS -->
+
+<section id="night">
+<h2>Night Shift Emails</h2>
+
+<p>
+For each email, use three buttons:
+<strong>Copy Recipients, Copy Subject, Copy Body.</strong>
+Paste each into Outlook, attach the relevant report,
+check the details and send.
+</p>
+
+<label for="nightDate">
+Report Date - Automatically Today's Date
+</label>
+<input type="date" id="nightDate">
+
+<div id="nightEmails"></div>
+
+<div class="card">
+<h3>ATSI Prisoner Numbers</h3>
+
+<p>
+Tick the categories required and select the number.
+Unticked categories are counted as zero.
+</p>
+
+<div class="grid" id="atsiCounts"></div>
+
+<button type="button" onclick="updateAtsiBody()">
+Update ATSI Email Body
+</button>
+</div>
+</section>
+
 <!-- SHIFT SUPERVISOR -->
 
 <section id="shift">
 <h2>Shift Supervisor Checklist</h2>
 <div id="shiftChecklist"></div>
+
 <button type="button"
 onclick="resetChecklist('shiftChecklist')">
 Reset Shift Checklist
@@ -465,7 +550,7 @@ async function copyText(text) {
 
   try {
     await navigator.clipboard.writeText(text);
-    setStatus("Copied to clipboard. Ready to paste into QPRIME.");
+    setStatus("Copied to clipboard. Ready to paste.");
   } catch (error) {
     const temporary = document.createElement("textarea");
     temporary.value = text;
@@ -514,7 +599,6 @@ function copyReleaseQuestions() {
 /* CHECKLISTS */
 
 const checklistData = {
-
   arrivalChecklist: [
     "Ask: Do you identify as Aboriginal and/or Torres Strait Islander?",
     "Record identification response in QPRIME",
@@ -589,6 +673,7 @@ const itemsLocated = document.getElementById("itemsLocated");
 secondOfficer.addEventListener("change", () => {
   document.getElementById("secondOfficerFields").hidden =
     !secondOfficer.checked;
+
   document.getElementById("secondRego").disabled =
     !secondOfficer.checked;
 });
@@ -861,6 +946,262 @@ function renderReference(containerId, entries) {
 }
 
 renderReference("warrantReference", warrants);
+
+/* NIGHT SHIFT EMAILS */
+
+const nightEmails = [
+  {
+    subject: "Richlands W/H custody arrivals",
+    recipients: [
+      "ipswichp&padmin@corrections.qld.gov.au",
+      "cls-brisbane_city@health.qld.gov.au",
+      "BNE-D-WATCHHOUSESBDRICHLANDS@police.qld.gov.au"
+    ],
+    body: `Attached.
+
+Regards.
+
+Josh Bosse
+Sgt 4015915
+Richlands Watchhouse`
+  },
+
+  {
+    subject: "Richlands W/H solicitors list",
+    recipients: [
+      "Court1.Brisbane@police.qld.gov.au",
+      "solicitoradvocates@legalaid.qld.gov.au",
+      "brisbanearrestcourts@justice.qld.gov.au",
+      "Prosecutions.Brisbane@police.qld.gov.au",
+      "lejla.pehlivanovic@atsils.org.au",
+      "lana.waitere@atsils.org.au",
+      "inala@cridlandhua.com",
+      "inalausers@legalaid.qld.gov.au",
+      "justiceconnect@inalawangarra.com.au",
+      "cls-brisbane_city@health.qld.gov.au",
+      "BNE-D-WATCHHOUSESBDRICHLANDS@police.qld.gov.au"
+    ],
+    body: `Attached
+
+Regards
+
+Josh Bosse
+Sgt 4015915
+Richlands Watchhouse`
+  },
+
+  {
+    subject: "Richlands W/H ATSI prisoners",
+    recipients: [
+      "notification@murriwatch.org.au",
+      "BNE-D-WATCHHOUSESBDRICHLANDS@police.qld.gov.au"
+    ],
+    body: ""
+  }
+];
+
+/* AUTOMATIC LOCAL DATE */
+
+function getLocalDate() {
+  const now = new Date();
+
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
+}
+
+document.getElementById("nightDate").value = getLocalDate();
+
+function getNightSubject(index) {
+  const date = document.getElementById("nightDate").value;
+
+  if (!date) {
+    return nightEmails[index].subject + " (select date)";
+  }
+
+  const formattedDate = date.split("-").reverse().join("/");
+
+  return `${nightEmails[index].subject} (${formattedDate})`;
+}
+
+/* ATSI NUMBER DROPDOWNS */
+
+const atsiCategories = [
+  { id: "adultM", label: "Adult Males" },
+  { id: "adultF", label: "Adult Females" },
+  { id: "juvenileM", label: "Juvenile Males" },
+  { id: "juvenileF", label: "Juvenile Females" }
+];
+
+function renderAtsiCategories() {
+  const container = document.getElementById("atsiCounts");
+
+  atsiCategories.forEach(category => {
+    const wrapper = document.createElement("div");
+
+    const label = document.createElement("label");
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.id = category.id + "Enabled";
+
+    const text = document.createTextNode(" " + category.label);
+
+    label.appendChild(checkbox);
+    label.appendChild(text);
+
+    const select = document.createElement("select");
+    select.id = category.id;
+    select.disabled = true;
+
+    for (let i = 0; i <= 30; i++) {
+      const option = document.createElement("option");
+      option.value = i;
+      option.textContent = i;
+      select.appendChild(option);
+    }
+
+    checkbox.addEventListener("change", () => {
+      select.disabled = !checkbox.checked;
+
+      if (!checkbox.checked) {
+        select.value = "0";
+      }
+
+      updateAtsiBody();
+    });
+
+    select.addEventListener("change", updateAtsiBody);
+
+    wrapper.appendChild(label);
+    wrapper.appendChild(select);
+
+    container.appendChild(wrapper);
+  });
+}
+
+renderAtsiCategories();
+
+function getAtsiCount(id) {
+  const enabled = document.getElementById(id + "Enabled").checked;
+
+  if (!enabled) return 0;
+
+  return Number(document.getElementById(id).value) || 0;
+}
+
+function generateAtsiBody() {
+  const adultM = getAtsiCount("adultM");
+  const adultF = getAtsiCount("adultF");
+  const juvenileM = getAtsiCount("juvenileM");
+  const juvenileF = getAtsiCount("juvenileF");
+
+  const total = adultM + adultF + juvenileM + juvenileF;
+
+  return `Total-${total} (${adultM} Male + ${adultF} FM + ${juvenileM} Juvenile Male + ${juvenileF} Juvenile FM)
+
+Josh Bosse
+Sgt 4015915
+Richlands Watchhouse`;
+}
+
+function updateAtsiBody() {
+  const body = document.getElementById("nightBody2");
+
+  if (body) {
+    body.value = generateAtsiBody();
+  }
+
+  setStatus("ATSI numbers updated. Check figures before sending.");
+}
+
+/* RENDER NIGHT SHIFT EMAILS */
+
+function renderNightEmails() {
+  const container = document.getElementById("nightEmails");
+
+  nightEmails.forEach((email, index) => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const heading = document.createElement("h3");
+    heading.textContent = `Email ${index + 1}: ${email.subject}`;
+    card.appendChild(heading);
+
+    // Recipients
+    const recipientsLabel = document.createElement("label");
+    recipientsLabel.textContent = "Recipients";
+
+    const recipientsField = document.createElement("textarea");
+    recipientsField.id = `nightTo${index}`;
+    recipientsField.value = email.recipients.join("; ");
+
+    recipientsLabel.appendChild(recipientsField);
+    card.appendChild(recipientsLabel);
+
+    const copyRecipients = document.createElement("button");
+    copyRecipients.type = "button";
+    copyRecipients.className = "copy-button";
+    copyRecipients.textContent = "Copy Recipients";
+    copyRecipients.onclick = () => copyText(recipientsField.value);
+    card.appendChild(copyRecipients);
+
+    // Subject
+    const subjectLabel = document.createElement("label");
+    subjectLabel.textContent = "Subject";
+
+    const subjectField = document.createElement("input");
+    subjectField.type = "text";
+    subjectField.id = `nightSubject${index}`;
+    subjectField.value = getNightSubject(index);
+
+    subjectLabel.appendChild(subjectField);
+    card.appendChild(subjectLabel);
+
+    const copySubject = document.createElement("button");
+    copySubject.type = "button";
+    copySubject.className = "copy-button";
+    copySubject.textContent = "Copy Subject";
+    copySubject.onclick = () => copyText(subjectField.value);
+    card.appendChild(copySubject);
+
+    // Body
+    const bodyLabel = document.createElement("label");
+    bodyLabel.textContent = "Email Body";
+
+    const bodyField = document.createElement("textarea");
+    bodyField.id = `nightBody${index}`;
+    bodyField.value =
+      index === 2 ? generateAtsiBody() : email.body;
+
+    bodyLabel.appendChild(bodyField);
+    card.appendChild(bodyLabel);
+
+    const copyBody = document.createElement("button");
+    copyBody.type = "button";
+    copyBody.className = "copy-button";
+    copyBody.textContent = "Copy Body";
+    copyBody.onclick = () => copyText(bodyField.value);
+    card.appendChild(copyBody);
+
+    container.appendChild(card);
+  });
+}
+
+renderNightEmails();
+
+/* UPDATE ALL EMAIL SUBJECT DATES */
+
+document.getElementById("nightDate")
+  .addEventListener("change", () => {
+    nightEmails.forEach((email, index) => {
+      document.getElementById(
+        `nightSubject${index}`
+      ).value = getNightSubject(index);
+    });
+  });
 
 /* COURT REFERENCE */
 
